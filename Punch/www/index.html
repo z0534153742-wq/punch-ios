@@ -1,0 +1,1524 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>html{color-scheme:light dark}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>פאנץ׳</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230E6E6A'/%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%23EAEEEC' stroke-opacity='.3' stroke-width='7.5'/%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%23E5943A' stroke-width='7.5' stroke-linecap='round' stroke-dasharray='188.5' stroke-dashoffset='71.6' transform='rotate(-90 50 50)'/%3E%3Ccircle cx='50' cy='50' r='7.2' fill='%23EAEEEC'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;700;800&display=swap">
+<style>
+:root{
+  --bg:#EAEEEC; --surface:#FFFFFF; --surface-2:#F2F6F4; --surface-3:#E4EAE7;
+  --ink:#101815; --ink-2:#3B4A45; --muted:#6B7C76;
+  --line:#D6DEDA; --line-strong:#B9C5C0;
+  --accent:#0E6E6A; --accent-deep:#0A5350; --accent-soft:#DAEDEA; --on-accent:#FFFFFF; --on-accent-soft:#CBE8E4;
+  --signal:#B85F09; --signal-soft:#FAE9D6; --signal-line:#E7B77C;
+  --good:#27703F; --good-soft:#DDEEE2;
+  --bad:#A62A26; --bad-soft:#F7DFDE;
+  --violet:#5B4B8A; --violet-soft:#E6E2F2;
+  --shadow-sm:0 1px 2px rgba(16,24,21,.05);
+  --shadow:0 1px 2px rgba(16,24,21,.05), 0 10px 26px -14px rgba(16,24,21,.30);
+  --shadow-lift:0 2px 4px rgba(16,24,21,.06), 0 18px 40px -18px rgba(16,24,21,.38);
+  --r-s:8px; --r-m:14px; --r-l:20px;
+  --sans:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --serif:"Frank Ruhl Libre","Heebo",Georgia,serif;
+  /* type scale — every size in the app comes from here */
+  --t-xs:11px; --t-sm:12.5px; --t-md:14px; --t-lg:17px; --t-xl:22px; --t-2xl:32px; --t-3xl:44px;
+  --track-ink:#C2CCC8; --weekend:#E1E8E5;
+  /* depth: a light source top-right, the way the phone is held */
+  --grad-accent:linear-gradient(155deg,#1A8F89 0%,#0E6E6A 48%,#084B48 100%);
+  --grad-hero:linear-gradient(150deg,#127E79 0%,#0A5350 100%);
+  --grad-meter:linear-gradient(90deg,#0E6E6A,#26A39B);
+  --glow-accent:0 18px 38px -16px rgba(14,110,106,.55);
+  --on-hero:#EAF6F4; --on-hero-dim:#9FCCC8;
+  /* filled calendar cells. In light mode the fill is dark and the text white;
+     in dark mode the brand colours are bright, so both flip. */
+  --fill-full:linear-gradient(160deg,var(--accent),color-mix(in srgb,var(--accent) 76%,#000));
+  --fill-ot:linear-gradient(160deg,color-mix(in srgb,var(--signal) 96%,#000),color-mix(in srgb,var(--signal) 72%,#000));
+  --on-fill:#FFFFFF;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1110; --surface:#141D1B; --surface-2:#1A2422; --surface-3:#222E2B;
+    --ink:#E7EDEA; --ink-2:#B2C1BC; --muted:#84948E;
+    --line:#26322F; --line-strong:#3A4A47;
+    --accent:#3FB3AC; --accent-deep:#7FD8D2; --accent-soft:#11332F; --on-accent:#06201E; --on-accent-soft:#0F4440;
+    --signal:#E5943A; --signal-soft:#33230F; --signal-line:#6B4A1C;
+    --good:#5CBB80; --good-soft:#12301E;
+    --bad:#E4706C; --bad-soft:#391A19;
+    --violet:#A99BD4; --violet-soft:#241F38;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.35);
+    --shadow:0 1px 2px rgba(0,0,0,.35), 0 10px 26px -14px rgba(0,0,0,.8);
+    --track-ink:#31413E; --weekend:#151E1C;
+  --grad-accent:linear-gradient(155deg,#2FA79F 0%,#1B7E79 52%,#11605C 100%);
+  --grad-hero:linear-gradient(150deg,#16514E 0%,#0D3B39 100%);
+  --grad-meter:linear-gradient(90deg,#2C9A93,#5FD2CA);
+  --glow-accent:0 18px 40px -16px rgba(47,167,159,.45);
+  --on-hero:#DFF2F0; --on-hero-dim:#83B6B2;
+  --fill-full:linear-gradient(160deg,var(--accent),color-mix(in srgb,var(--accent) 86%,#000));
+  --fill-ot:linear-gradient(160deg,var(--signal),color-mix(in srgb,var(--signal) 86%,#000));
+  --on-fill:#08201E;
+    --shadow-lift:0 2px 4px rgba(0,0,0,.4), 0 18px 40px -18px rgba(0,0,0,.9);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1110; --surface:#141D1B; --surface-2:#1A2422; --surface-3:#222E2B;
+  --ink:#E7EDEA; --ink-2:#B2C1BC; --muted:#84948E;
+  --line:#26322F; --line-strong:#3A4A47;
+  --accent:#3FB3AC; --accent-deep:#7FD8D2; --accent-soft:#11332F; --on-accent:#06201E; --on-accent-soft:#0F4440;
+  --signal:#E5943A; --signal-soft:#33230F; --signal-line:#6B4A1C;
+  --good:#5CBB80; --good-soft:#12301E;
+  --bad:#E4706C; --bad-soft:#391A19;
+  --violet:#A99BD4; --violet-soft:#241F38;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.35);
+  --shadow:0 1px 2px rgba(0,0,0,.35), 0 10px 26px -14px rgba(0,0,0,.8);
+  --track-ink:#31413E; --weekend:#151E1C;
+  --grad-accent:linear-gradient(155deg,#2FA79F 0%,#1B7E79 52%,#11605C 100%);
+  --grad-hero:linear-gradient(150deg,#16514E 0%,#0D3B39 100%);
+  --grad-meter:linear-gradient(90deg,#2C9A93,#5FD2CA);
+  --glow-accent:0 18px 40px -16px rgba(47,167,159,.45);
+  --on-hero:#DFF2F0; --on-hero-dim:#83B6B2;
+  --fill-full:linear-gradient(160deg,var(--accent),color-mix(in srgb,var(--accent) 86%,#000));
+  --fill-ot:linear-gradient(160deg,var(--signal),color-mix(in srgb,var(--signal) 86%,#000));
+  --on-fill:#08201E;
+  --shadow-lift:0 2px 4px rgba(0,0,0,.4), 0 18px 40px -18px rgba(0,0,0,.9);
+}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-text-size-adjust:100%}
+#app{direction:rtl;max-width:520px;margin:0 auto;padding:0 14px calc(92px + env(safe-area-inset-bottom,0px));min-height:100vh}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,select,textarea{font-family:inherit;font-size:16px;color:var(--ink)}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:4px}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+/* ---------- header ---------- */
+.top{display:flex;align-items:center;gap:10px;padding:18px 2px 2px}
+.top .today{margin-top:0;font-weight:600}
+.brandmark{flex:none;line-height:0}
+.brandmark svg{display:block;border-radius:11px}
+.splash{display:flex;flex-direction:column;align-items:center;gap:9px;margin:2px 0 18px}
+.splash .wm{font-family:var(--serif);font-size:var(--t-xl);font-weight:700;letter-spacing:-.02em}
+.hello{font-family:var(--serif);font-weight:700;font-size:var(--t-xl);margin:0;letter-spacing:-.015em;line-height:1.15;text-wrap:balance}
+.today{font-size:var(--t-sm);color:var(--muted);margin-top:4px}
+.today .owner{display:block;font-family:var(--serif);font-size:var(--t-lg);font-weight:700;color:var(--ink);letter-spacing:-.01em;line-height:1.15}
+.today .dt{display:block}
+
+/* ---------- banners ---------- */
+.banner{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border-radius:var(--r-m);margin:10px 0 0;font-size:var(--t-sm);line-height:1.4;border:1px solid}
+.banner b{font-weight:700}
+.banner .bx{margin-inline-start:auto;flex:none;font-size:18px;line-height:1;color:inherit;opacity:.5;padding:0 2px}
+.banner--warn{background:var(--signal-soft);border-color:var(--signal-line);color:var(--signal)}
+.banner--bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.banner--info{background:var(--accent-soft);border-color:transparent;color:var(--accent-deep)}
+.banner .blink{text-decoration:underline;font-weight:700;white-space:nowrap}
+
+/* ---------- the punch: one round button is the whole idea ---------- */
+.punch{position:relative;display:flex;flex-direction:column;align-items:center;padding:18px 0 4px}
+.punch-state{display:flex;align-items:center;gap:7px;min-height:22px;margin-bottom:18px;font-size:var(--t-md);font-weight:700;color:var(--muted);text-align:center}
+.punch.late .punch-state,.punch.live .punch-state{color:var(--signal)}
+.punch.live.adhoc .punch-state{color:var(--violet)}
+.pulse{width:9px;height:9px;border-radius:50%;background:currentColor;flex:none;position:relative}
+.pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid currentColor;opacity:.45;animation:ping 1.9s cubic-bezier(.2,.6,.3,1) infinite}
+@keyframes ping{0%{transform:scale(.6);opacity:.55}70%,100%{transform:scale(1.5);opacity:0}}
+
+.orb{position:relative;width:min(62vw,236px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;transition:transform .12s ease}
+.orb:active{transform:scale(.965)}
+/* the button carries the whole screen, so it gets the depth: a lit edge at the
+   top, the body falling away below it, and its own colour cast on the page */
+.orb.go{background:var(--grad-accent);color:var(--on-accent);
+  box-shadow:var(--glow-accent),inset 0 2px 0 rgba(255,255,255,.22),inset 0 -14px 26px -18px rgba(0,0,0,.6)}
+.orb.go::before{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(120% 90% at 72% 8%,rgba(255,255,255,.30),rgba(255,255,255,0) 58%)}
+.orb .halo{position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent);pointer-events:none;animation:breathe 2.6s ease-out infinite}
+.orb .halo.h2{animation-delay:1.3s}
+.punch.late .orb .halo{border-color:var(--signal);animation-duration:1.5s}
+@keyframes breathe{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.32);opacity:0}}
+.orb-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 20px}
+.orb-ico svg{display:block;width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.orb-lbl{font-size:34px;font-weight:800;letter-spacing:-.025em;line-height:1;text-shadow:0 1px 10px rgba(0,0,0,.18)}
+.orb-sub{font-size:var(--t-sm);font-weight:600;color:var(--on-accent-soft);letter-spacing:.01em}
+
+.orb.run{background:var(--surface);color:var(--ink);
+  box-shadow:var(--shadow-lift),inset 0 1px 0 rgba(255,255,255,.5)}
+.orb-time{font-family:var(--serif);font-weight:700;font-size:46px;line-height:1;letter-spacing:-.03em}
+.orb-time small{font-size:19px;font-weight:500;color:var(--muted);margin-inline-start:1px}
+.orb-left{font-size:var(--t-xs);font-weight:600;color:var(--muted)}
+.orb-stop{margin-top:7px;display:inline-flex;align-items:center;gap:6px;padding:6px 15px;border-radius:999px;background:var(--signal-soft);color:var(--signal);font-size:var(--t-sm);font-weight:800}
+.orb-stop svg{width:11px;height:11px;fill:currentColor}
+.punch.live.adhoc .orb-stop{background:var(--violet-soft);color:var(--violet)}
+.orb.due .orb-stop{background:var(--signal);color:#fff}
+.punch.live.adhoc .orb.due .orb-stop{background:var(--violet);color:#fff}
+
+.place-chip{margin-top:22px;display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:9px 15px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:var(--t-md);font-weight:600;color:var(--ink-2)}
+.place-chip .pn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.place-chip svg{flex:none;width:15px;height:15px;stroke:var(--muted);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dotc{width:9px;height:9px;border-radius:50%;flex:none}
+
+/* the punch-clock moment: a rubber stamp lands on the card */
+.stamp{position:absolute;top:52%;left:50%;z-index:5;pointer-events:none;white-space:nowrap;padding:9px 18px;border:3px solid var(--accent);border-radius:10px;background:var(--bg);color:var(--accent);font-size:22px;font-weight:900;animation:stampIn 2s cubic-bezier(.2,1.3,.4,1) both}
+.stamp.out{border-color:var(--ink-2);color:var(--ink-2)}
+@keyframes stampIn{0%{transform:translate(-50%,-50%) rotate(-9deg) scale(1.9);opacity:0}16%{transform:translate(-50%,-50%) rotate(-9deg) scale(.94);opacity:1}26%{transform:translate(-50%,-50%) rotate(-9deg) scale(1)}82%{opacity:1}100%{transform:translate(-50%,-50%) rotate(-9deg) scale(1);opacity:0}}
+@keyframes fadeOnly{0%,100%{opacity:0;transform:translate(-50%,-50%) rotate(-9deg)}10%,82%{opacity:1;transform:translate(-50%,-50%) rotate(-9deg)}}
+@media (prefers-reduced-motion:reduce){.pulse::after,.orb .halo{animation:none;opacity:.3}.stamp{animation:fadeOnly 2s both}}
+
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2)}
+.chip.sig{background:var(--signal-soft);border-color:var(--signal-line);color:var(--signal)}
+.chip.vio{background:var(--violet-soft);border-color:var(--violet);color:var(--violet)}
+
+/* month at a glance on the home screen: one tappable line, details live in the month tab */
+.mstat{position:relative;display:block;width:100%;margin-top:28px;padding:16px 18px;text-align:start;overflow:hidden;
+  background:var(--grad-hero);color:var(--on-hero);border:0;border-radius:var(--r-l);box-shadow:var(--glow-accent)}
+/* a soft light in the corner keeps a flat fill from looking like a coloured box */
+.mstat::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(90% 120% at 88% -20%,rgba(255,255,255,.16),rgba(255,255,255,0) 60%)}
+.mstat>*{position:relative;z-index:1}
+.mstat .r1,.mstat .r2{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.mstat .mn{font-size:var(--t-sm);font-weight:700;color:var(--on-hero-dim);letter-spacing:.02em}
+.mstat .val{font-family:var(--serif);font-size:26px;font-weight:700;letter-spacing:-.025em}
+.mstat .val small{font-family:var(--sans);font-size:var(--t-sm);font-weight:600;color:var(--on-hero-dim);margin-inline-start:6px;letter-spacing:0}
+.mstat .bar{display:block;position:relative;height:9px;margin:12px 0 9px;border-radius:5px;background:rgba(255,255,255,.16);overflow:hidden}
+.mstat .bar i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:5px;background:linear-gradient(90deg,#5FD2CA,#BFF0EC)}
+.mstat .r2{font-size:var(--t-xs);font-weight:600;color:var(--on-hero-dim)}
+.mstat .go{display:inline-flex;align-items:center;gap:3px;color:#fff;font-weight:800}
+.mstat .go svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* place picker */
+.plist{display:flex;flex-direction:column;gap:7px}
+.pick{display:flex;align-items:center;gap:10px;width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);font-size:var(--t-md);font-weight:600;text-align:start}
+.pick .tag{margin-inline-start:auto;font-size:var(--t-xs);font-weight:700;color:var(--muted)}
+.pick.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-deep)}
+
+
+/* ---------- sections: hairlines, not boxes ---------- */
+.sec{margin-top:26px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 11px}
+.sec-h h2{font-family:var(--serif);font-size:var(--t-lg);font-weight:700;margin:0;letter-spacing:-.01em}
+.sec-h .act{font-size:var(--t-sm);font-weight:700;color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:14px;box-shadow:var(--shadow-sm)}
+/* data sections sit on the page ground, divided by a rule — no card shell */
+.plain{border-top:1px solid var(--line-strong);padding-top:15px}
+
+/* ---------- month hero ---------- */
+.hero{padding:22px 2px 0}
+.hero-eyebrow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:9px}
+.hero-eyebrow .m{font-family:var(--serif);font-size:var(--t-lg);font-weight:700;letter-spacing:-.01em}
+.hero-eyebrow .d{font-size:var(--t-sm);color:var(--muted);font-weight:600}
+.hero-num{font-family:var(--serif);font-weight:900;font-size:52px;line-height:.92;letter-spacing:-.035em;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;
+  background:linear-gradient(160deg,var(--ink) 30%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-num .of{-webkit-text-fill-color:var(--muted)}
+.hero-num .of{font-family:var(--sans);font-size:var(--t-md);color:var(--muted);font-weight:600;letter-spacing:0}
+.hero-pay{font-family:var(--serif);font-weight:700;font-size:26px;letter-spacing:-.02em;color:var(--accent);margin-top:6px;direction:ltr;unicode-bidi:isolate;text-align:start}
+.hero-sub{font-size:var(--t-sm);color:var(--muted);margin:9px 0 14px;line-height:1.5}
+.hero-sub b{color:var(--ink);font-weight:700}
+.hero-sub b.good{color:var(--good)}
+
+.meter{height:18px;border-radius:5px;background:var(--surface-3);position:relative;overflow:hidden;border:1px solid var(--line)}
+.meter i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--grad-meter);transition:width .5s cubic-bezier(.3,.9,.3,1);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.meter i.over{background:linear-gradient(to left,var(--accent),var(--signal))}
+.meter .notch{position:absolute;inset-block:-1px;width:2px;background:var(--track-ink)}
+
+/* ledger — leader-dot rows, the way a real time card reads */
+.ledger{margin-top:19px;border-top:1px solid var(--line)}
+.lrow{display:flex;align-items:baseline;gap:9px;padding:9px 2px;border-bottom:1px solid var(--line)}
+.lrow .k{font-size:var(--t-sm);color:var(--muted);font-weight:600;white-space:nowrap}
+.lrow .dots{flex:1;border-bottom:1px dotted var(--line-strong);transform:translateY(-4px);min-width:16px}
+/* values render LTR so a leading "−" or a currency code stays in front of the digits */
+.lrow .v{font-size:var(--t-md);font-weight:700;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+.lrow .v.sig{color:var(--signal)}
+.lrow .v.mut{color:var(--muted)}
+.lrow.total{border-bottom:0;border-top:2px solid var(--ink);padding-top:13px;margin-top:3px}
+.lrow.total .k{color:var(--ink);font-weight:700;font-size:var(--t-md)}
+.lrow.total .v{font-family:var(--serif);font-size:var(--t-xl);font-weight:700;letter-spacing:-.02em}
+
+/* chart */
+/* the late-switch-off rescue: quiet, under the main button, found when needed */
+.early-link{margin-top:13px;font-size:var(--t-sm);font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:6px 10px}
+.eback-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.eback{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);text-align:start}
+.eback .el{font-size:var(--t-sm);font-weight:700;color:var(--ink)}
+.eback .et{font-size:var(--t-lg);font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.eback:active{background:var(--accent-soft);border-color:var(--accent)}
+.eback.off{opacity:.32}
+
+/* share: quiet until you look for it, but always in the same place */
+.month-acts{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.share-btn{display:inline-flex;align-items:center;gap:7px;padding:10px 17px;border-radius:999px;background:var(--surface);border:1px solid var(--line-strong);font-size:var(--t-sm);font-weight:700;color:var(--ink-2)}
+.share-btn:active{background:var(--surface-2)}
+.share-btn svg{width:15px;height:15px;stroke:var(--accent);fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+
+/* settings you touch once: folded away so the list stays short */
+.adv{margin-top:6px}
+.adv>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;padding:13px 2px;border-top:1px solid var(--line-strong);font-size:var(--t-md);font-weight:700;color:var(--ink-2)}
+.adv>summary::-webkit-details-marker{display:none}
+.adv>summary::after{content:"";width:7px;height:7px;border-inline-start:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-inline-start:auto;margin-bottom:3px;transition:transform .2s}
+.adv[open]>summary::after{transform:rotate(-135deg);margin-bottom:-3px}
+.adv[open]>summary{color:var(--accent)}
+.adv>.set-grp:first-of-type{margin-top:18px}
+
+/* calendar */
+.cal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}
+.cal-nav .m{font-family:var(--serif);font-weight:700;font-size:var(--t-xl);letter-spacing:-.02em}
+.cal-nav button{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);display:grid;place-items:center;font-size:16px;color:var(--ink-2)}
+/* the week-total column is a fixed track, and grid items may not inflate their
+   own track — otherwise the widest label pushes the whole grid off screen */
+.cal{display:grid;grid-template-columns:repeat(7,1fr) 34px;gap:3px}
+.cal>*{min-width:0}
+.cal .dow{text-align:center;font-size:var(--t-xs);font-weight:700;color:var(--muted);padding-bottom:4px;overflow:hidden}
+.cal .dow.sum{color:var(--ink-2);font-size:10px;letter-spacing:-.03em}
+.cell{position:relative;aspect-ratio:1;min-height:46px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);display:flex;align-items:center;justify-content:center;padding:2px}
+.cell.pad{border:0;background:none}
+.cell .d{position:absolute;top:3px;inset-inline-end:5px;font-size:9.5px;color:var(--muted);font-weight:700;line-height:1;opacity:.85}
+.cell .h{font-size:var(--t-sm);font-weight:800;line-height:1;margin-top:6px;font-variant-numeric:tabular-nums}
+/* a worked day is tinted by how full it was, so the month reads as a heat map
+   at a glance instead of one flat colour repeated */
+.cell.work{background:var(--accent-soft);border-color:transparent}
+.cell.work .d{color:var(--accent-deep)}
+.cell.work .h{color:var(--accent-deep)}
+.cell.work.w2{background:color-mix(in srgb,var(--accent) 30%,var(--surface))}
+/* a full day and an overtime day carry white text, so their fill has to be deep
+   enough to hold it — a pale tint with white on top is unreadable */
+.cell.work.w3{background:var(--fill-full);box-shadow:var(--shadow-sm)}
+.cell.work.w3 .d,.cell.work.w3 .h{color:var(--on-fill)}
+.cell.ot{background:var(--fill-ot);border-color:transparent;box-shadow:var(--shadow-sm)}
+.cell.ot .d,.cell.ot .h{color:var(--on-fill)}
+.cell.today{box-shadow:0 0 0 2px var(--ink) inset}
+.cell.fut{opacity:.45}
+.wsum{display:flex;align-items:center;justify-content:center;border-radius:8px;border:1px dashed var(--line-strong);background:transparent;font-size:var(--t-xs);font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums;min-height:46px}
+.wsum.zero{color:var(--muted);opacity:.5}
+
+/* entries */
+.daygrp{margin-bottom:18px}
+.daygrp .dh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 2px 7px;font-size:var(--t-sm)}
+.daygrp .dh .dl{font-weight:700;color:var(--ink-2)}
+.daygrp .dh .dr{color:var(--muted);font-variant-numeric:tabular-nums}
+.daygrp .dh .dr b{color:var(--ink);font-weight:800}
+.rows{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;box-shadow:var(--shadow-sm)}
+.row{display:flex;align-items:center;gap:10px;padding:12px 13px;width:100%;text-align:start;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row:active{background:var(--surface-2)}
+.row .bar{width:3px;align-self:stretch;border-radius:2px;background:var(--accent);flex:none}
+.row .bar.vio{background:var(--violet)}
+.row .bar.off{background:var(--line-strong)}
+.row .mid{flex:1;min-width:0}
+.row .mid .p{font-weight:700;font-size:var(--t-md);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .mid .t{font-size:var(--t-sm);color:var(--muted);margin-top:1px;font-variant-numeric:tabular-nums}
+.row .end{text-align:end;flex:none}
+.row .end .hh{font-weight:800;font-size:var(--t-lg);font-family:var(--serif);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.row .end .mm{font-size:var(--t-xs);color:var(--muted)}
+.row .go{width:14px;height:14px;stroke:var(--line-strong);fill:none;stroke-width:2.4;flex:none}
+
+/* settings */
+.set-grp{margin-bottom:24px}
+.set-grp>h3{font-size:var(--t-xs);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:800;margin:0 2px 8px}
+.set{border-top:1px solid var(--line-strong)}
+.set>*{border-bottom:1px solid var(--line)}
+.set>*:last-child{border-bottom:0}
+.fld{display:flex;align-items:center;gap:10px;padding:12px 2px}
+.fld .fl{flex:1;min-width:0}
+.fld .fl .n{font-size:var(--t-md);font-weight:600}
+.fld .fl .h{font-size:var(--t-xs);color:var(--muted);margin-top:3px;line-height:1.45}
+.fld input[type=number],.fld input[type=time],.fld input[type=text],.fld select{width:96px;flex:none;padding:8px 9px;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface-2);text-align:center;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.fld input[type=text]{width:130px;text-align:start;font-weight:600}
+.fld select{width:auto;min-width:96px}
+.fld.btn{width:100%;text-align:start}
+.fld.btn:active{background:var(--surface-2)}
+.fld .arw{color:var(--line-strong);font-size:16px}
+.sw-sm{width:46px;height:27px;border-radius:999px;background:var(--surface-3);border:1px solid var(--line-strong);position:relative;flex:none}
+.sw-sm i{position:absolute;top:2px;right:2px;width:21px;height:21px;border-radius:50%;background:var(--surface);box-shadow:var(--shadow-sm);transition:transform .2s cubic-bezier(.3,1.3,.5,1)}
+.sw-sm[aria-checked="true"]{background:var(--accent);border-color:var(--accent)}
+.sw-sm[aria-checked="true"] i{transform:translateX(-19px);background:#fff}
+.seg{display:flex;gap:2px;background:var(--surface-3);border-radius:9px;padding:2px;flex:none}
+.seg button{padding:6px 11px;border-radius:7px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm)}
+.danger{color:var(--bad) !important}
+
+.place-row{display:flex;align-items:center;gap:9px;padding:10px 13px}
+.place-row .sw{width:10px;height:10px;border-radius:3px;flex:none}
+.place-row .pn{flex:1;font-weight:600;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.place-row .pr{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.place-row .del{color:var(--muted);font-size:17px;padding:0 3px}
+
+/* nav */
+.nav{position:fixed;inset-inline:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav-in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);direction:rtl}
+.nav button{padding:9px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);font-size:10.5px;font-weight:700}
+.nav button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nav button{position:relative}
+.nav button[aria-current="page"]{color:var(--accent)}
+/* a lit bar over the active tab, so the current place is obvious at a glance */
+.nav button[aria-current="page"]::before{content:"";position:absolute;top:0;inset-inline:26%;height:3px;border-radius:0 0 3px 3px;background:var(--grad-meter)}
+.nav button[aria-current="page"] svg{filter:drop-shadow(0 3px 8px color-mix(in srgb,var(--accent) 45%,transparent))}
+
+/* sheet */
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(8,14,12,.45);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.sheet{direction:rtl;background:var(--surface);width:100%;max-width:520px;border-radius:var(--r-l) var(--r-l) 0 0;box-shadow:var(--shadow-lift);max-height:88vh;overflow-y:auto;padding:8px 14px calc(18px + env(safe-area-inset-bottom,0px));animation:up .24s cubic-bezier(.2,.8,.3,1)}
+@keyframes up{from{transform:translateY(22px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}}
+.grab{width:38px;height:4px;border-radius:99px;background:var(--line-strong);margin:6px auto 12px}
+.sheet h3{font-family:var(--serif);font-size:19px;font-weight:700;margin:0 0 3px}
+.sheet .sub{font-size:12.5px;color:var(--muted);margin-bottom:14px;line-height:1.45}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:11px}
+.f1{margin-bottom:11px}
+label.lb{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin:0 2px 5px;letter-spacing:.03em}
+.inp{width:100%;padding:11px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface-2);font-weight:600;font-variant-numeric:tabular-nums}
+textarea.inp{min-height:60px;resize:vertical;font-weight:400}
+.sheet-actions{display:flex;gap:9px;margin-top:16px}
+.sheet-actions button{flex:1;padding:14px;border-radius:12px;font-weight:800;font-size:15px}
+.b-prim{background:var(--accent);color:var(--on-accent)}
+.b-ghost{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)!important}
+.b-bad{background:var(--bad-soft);color:var(--bad)}
+.typepick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.typepick button{padding:9px 4px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);font-size:12px;font-weight:700;color:var(--muted)}
+.typepick button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-deep)}
+
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:70;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:13.5px;font-weight:600;box-shadow:var(--shadow-lift);max-width:90vw;text-align:center}
+.empty{text-align:center;padding:34px 18px;color:var(--muted);font-size:13.5px;line-height:1.6}
+.empty .e1{font-family:var(--serif);font-size:17px;color:var(--ink-2);font-weight:700;margin-bottom:5px}
+.foot{text-align:center;font-size:11.5px;color:var(--muted);padding:20px 10px 4px;line-height:1.6}
+</style>
+
+<div id="app" dir="rtl">
+  <div class="top">
+    <span class="brandmark" id="brandmark"></span>
+    <div class="today" id="todayLbl"></div>
+  </div>
+  <div id="banners"></div>
+  <div id="punchHost"></div>
+  <div id="view"></div>
+  <div class="foot" id="foot"></div>
+</div>
+
+<nav class="nav"><div class="nav-in" id="nav"></div></nav>
+<div id="sheetHost"></div>
+<div id="toastHost"></div>
+
+<script>
+(function(){
+"use strict";
+const KEY="timecard.v1";
+const $=(s,r)=>(r||document).querySelector(s);
+const el=(h)=>{const t=document.createElement("template");t.innerHTML=h.trim();return t.content.firstElementChild;};
+const esc=(s)=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------------- state ---------------- */
+const DEF={
+  version:2, demo:false, onboard:false, nextPlace:null, tab:"home", calOffset:0,
+  settings:{
+    // No monthly target: this is casual work, so there is nothing to "complete".
+    // The month total and the pay are the answers; a goal would invent a deficit.
+    // whose card this is. Shown in the header and printed on everything the
+    // user sends out, so a timesheet arrives with a name on it.
+    ownerName:"",
+    breakHours:1, breakMinHours:6,
+    rate:null, otEnabled:true, otBase:8, otTier2:10,
+    remindOn:true, remindEnd:"17:15",
+    theme:"auto", geoOn:false, geo:null, geoRadius:250,
+    nightShiftTo:"start", otMul1:1.25, otMul2:1.5
+  },
+  places:[{id:"p1",name:"העבודה הקבועה",color:"#0E6E6A",rate:null,main:true}],
+  active:null,
+  entries:[],
+  marks:{}
+};
+let S=load();
+
+// Brings a saved blob up to the current shape. Each step upgrades one version,
+// so a card saved by any past build still opens correctly.
+function migrate(p){
+  let v=Number(p.version)||1;
+  if(v<2){ if(p.settings&&!p.settings.nightShiftTo) p.settings.nightShiftTo="start"; v=2; }
+  p.version=DEF.version;
+  return p;
+}
+function adopt(p){
+  const s={...DEF,...migrate(p),settings:{...DEF.settings,...(p.settings||{})},
+    places:(p.places&&p.places.length)?p.places:DEF.places,
+    entries:Array.isArray(p.entries)?p.entries:[],marks:p.marks||{}};
+  // drop records that cannot describe a real shift rather than let them
+  // silently distort every total downstream
+  s.dropped=s.entries.length;
+  s.entries=s.entries.filter(e=>e&&e.start&&e.end&&new Date(e.end)>new Date(e.start)&&e.date);
+  s.dropped-=s.entries.length;
+  // A card still holding the old example data was never really used: clear it
+  // and greet its owner with the first-run questions instead.
+  if(s.demo){
+    s.entries=[]; s.marks={}; s.active=null; s.demo=false; s.onboard=true;
+    const keep=s.places.filter(p=>p.main); s.places=keep.length?keep:JSON.parse(JSON.stringify(DEF.places));
+  }
+  if(s.tab==="list") s.tab="cal";          // the entries list now lives inside the month tab
+  return s;
+}
+function load(){
+  try{
+    const raw=localStorage.getItem(KEY);
+    if(raw) return adopt(JSON.parse(raw));
+  }catch(e){}
+  const s=JSON.parse(JSON.stringify(DEF));
+  s.onboard=true;
+  return s;
+}
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast("לא הצלחתי לשמור — אולי אין מקום בדפדפן");} }
+
+function uid(){return Math.random().toString(36).slice(2,10);}
+// Which calendar day a shift is filed under. A shift that runs past midnight has
+// to land on one day or the other; payroll usually credits the day it started,
+// but the choice is the user's — it decides which MONTH those hours fall in.
+function shiftDateKey(start,end){
+  return key(new Date((S.settings.nightShiftTo==="end"&&end)?end:start));
+}
+function crossesMidnight(e){
+  if(!e.end) return false;
+  return key(new Date(e.start))!==key(new Date(e.end));
+}
+function iso(y,m,d,h,mi){return new Date(y,m,d,h,mi,0,0).toISOString();}
+function key(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function parseKey(k){const[a,b,c]=k.split("-").map(Number);return new Date(a,b-1,c);}
+
+/* ---------------- time helpers ---------------- */
+const HE_DAYS=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
+const HE_DOW=["א","ב","ג","ד","ה","ו","ש"];
+const HE_MON=["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"];
+function fmtHM(mins){const n=Math.round(mins),s=n<0?"−":"",a=Math.abs(n);return s+Math.floor(a/60)+":"+String(a%60).padStart(2,"0");}
+function plural(n,one,many){return n===1?one:n+" "+many;}
+// Swiss francs, written the Swiss way: CHF first, apostrophe between thousands
+function money(v){return "CHF "+Math.round(v).toLocaleString("de-CH");}
+function pctOf(mul){return Math.round(mul*100)+"%";}
+function fmtClock(d){return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");}
+function fmtDayLabel(k){const d=parseKey(k),t=new Date(),y=new Date(t.getTime()-864e5);
+  if(k===key(t))return "היום";
+  if(k===key(y))return "אתמול";
+  return HE_DAYS[d.getDay()]+", "+d.getDate()+" ב"+HE_MON[d.getMonth()];}
+function toLocalInput(isoStr){const d=new Date(isoStr);const p=n=>String(n).padStart(2,"0");
+  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"T"+p(d.getHours())+":"+p(d.getMinutes());}
+function fromLocalInput(v){const d=new Date(v);return isNaN(d)?null:d.toISOString();}
+
+/* ---------------- calculations ---------------- */
+function entriesOf(k){return S.entries.filter(e=>e.date===k);}
+// An end before the start means a corrupt record — report nothing rather than
+// silently inventing 24h, which used to turn bad data into a plausible shift.
+function rawMins(e){const a=new Date(e.start),b=new Date(e.end||Date.now());const m=(b-a)/6e4;return (isFinite(m)&&m>0)?m:0;}
+function dayBreak(raw){const st=S.settings;return raw/60>=st.breakMinHours?st.breakHours*60:0;}
+// The shift still running belongs to the day it is filed under, exactly like a
+// closed entry — so every total downstream (month, chart, calendar) counts it.
+function liveMinsFor(k){const a=S.active;return (a&&shiftDateKey(a.start,null)===k)?rawMins({start:a.start}):0;}
+function dayCalc(k){
+  const es=entriesOf(k).filter(e=>e.type!=="off");
+  const live=liveMinsFor(k);
+  const raw=es.reduce((a,e)=>a+rawMins(e),0)+live;
+  const brk=dayBreak(raw);
+  const net=Math.max(0,raw-brk);
+  const st=S.settings;
+  let reg=net,t1=0,t2=0;
+  if(st.otEnabled&&net>st.otBase*60){
+    reg=st.otBase*60;
+    const rest=net-reg;
+    t1=Math.min(rest,(st.otTier2-st.otBase)*60);
+    t2=Math.max(0,rest-t1);
+  }
+  let rate=st.rate;
+  const rated=es.slice();
+  if(live&&S.active) rated.push({place:S.active.place,start:S.active.start,end:null});
+  if(rated.length){
+    let w=0,tot=0;
+    rated.forEach(e=>{const p=S.places.find(x=>x.name===e.place);const r=(p&&p.rate!=null)?p.rate:st.rate;
+      if(r!=null){w+=r*rawMins(e);tot+=rawMins(e);}});
+    rate=tot>0?w/tot:st.rate;
+  }
+  const pay=(rate!=null)?rate*((reg+t1*st.otMul1+t2*st.otMul2)/60):null;
+  return {raw,brk,net,reg,t1,t2,pay,live,count:es.length+(live?1:0),mark:S.marks[k]||null};
+}
+function monthRange(off){const n=new Date();const d=new Date(n.getFullYear(),n.getMonth()+(off||0),1);
+  return {y:d.getFullYear(),m:d.getMonth(),days:new Date(d.getFullYear(),d.getMonth()+1,0).getDate()};}
+function monthCalc(off){
+  const {y,m,days}=monthRange(off);
+  let net=0,raw=0,brk=0,reg=0,t1=0,t2=0,pay=0,worked=0,anyRate=false;
+  const perDay=[],byPlace={};
+  for(let d=1;d<=days;d++){
+    const k=key(new Date(y,m,d)), c=dayCalc(k);
+    perDay.push({d,k,...c});
+    if(c.count){worked++;net+=c.net;raw+=c.raw;brk+=c.brk;reg+=c.reg;t1+=c.t1;t2+=c.t2;
+      if(c.pay!=null){pay+=c.pay;anyRate=true;}}
+    const forPlace=entriesOf(k).filter(e=>e.type!=="off");
+    if(c.live&&S.active) forPlace.push({place:S.active.place,start:S.active.start,end:null});
+    forPlace.forEach(e=>{
+      const eff=rawMins(e)-(c.raw>0?dayBreak(c.raw)*(rawMins(e)/c.raw):0);
+      byPlace[e.place]=(byPlace[e.place]||0)+Math.max(0,eff);});
+  }
+  // the longest day of the month sets the scale for the calendar's shading, so
+  // the heat map calibrates itself instead of leaning on a "standard day"
+  const peak=Math.max(0,...perDay.map(d=>d.net));
+  return {y,m,days,net,raw,brk,reg,t1,t2,pay:anyRate?pay:null,worked,peak,perDay,byPlace};
+}
+function liveMins(){return S.active?rawMins({start:S.active.start}):0;}
+
+/* ---------------- render: shell ---------------- */
+function render(){
+  renderToday(); renderBanners(); renderPunch(); renderView(); renderNav(); renderFoot();
+}
+// The mark is the app's own ring: a workday part filled, counted from the top.
+// Brand colours stay put in both themes.
+function logoSVG(px){
+  const C=2*Math.PI*30, off=C*(1-0.62);
+  return '<svg viewBox="0 0 100 100" width="'+px+'" height="'+px+'" role="img" aria-label="פאנץ׳">'
+   +'<rect width="100" height="100" rx="24" fill="#0E6E6A"/>'
+   +'<circle cx="50" cy="50" r="30" fill="none" stroke="#EAEEEC" stroke-opacity=".3" stroke-width="7.5"/>'
+   +'<circle cx="50" cy="50" r="30" fill="none" stroke="#E5943A" stroke-width="7.5" stroke-linecap="round"'
+   +' stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 50 50)"/>'
+   +'<circle cx="50" cy="50" r="7.2" fill="#EAEEEC"/></svg>';
+}
+function renderToday(){
+  const n=new Date();
+  const bm=$("#brandmark"); if(bm&&!bm.firstChild) bm.innerHTML=logoSVG(38);
+  const nm=(S.settings.ownerName||"").trim();
+  const d=HE_DAYS[n.getDay()]+", "+n.getDate()+" ב"+HE_MON[n.getMonth()];
+  // a name is the card's owner, so it leads; the date sits under it
+  $("#todayLbl").innerHTML = nm
+    ? '<span class="owner">'+esc(nm)+'</span><span class="dt">'+d+'</span>'
+    : '<span class="dt">'+d+'</span>';
+}
+// the footer line was repeating on every screen; backup lives in settings instead
+function renderFoot(){ $("#foot").innerHTML=""; }
+
+/* ---------------- banners ---------------- */
+// Reminders now live on the round button itself. A banner is kept only for the
+// one state that needs a repair flow: a shift left open for many hours.
+let dismissed={};
+function renderBanners(){
+  const host=$("#banners"); host.innerHTML="";
+  if(!(S.active && liveMins()>16*60 && !dismissed.stale)) return;
+  const b=el('<div class="banner banner--bad"><span>⚠︎</span><div><b>המשמרת פתוחה '+Math.floor(liveMins()/60)+' שעות.</b> שכחת לסמן יציאה? <a href="#" class="blink">תקן</a></div><button class="bx" aria-label="סגור">×</button></div>');
+  host.appendChild(b);
+  b.querySelector(".blink").onclick=(e)=>{e.preventDefault();dismissed.stale=1;openFix();};
+  b.querySelector(".bx").onclick=()=>{dismissed.stale=1;b.remove();};
+}
+let geoMsg="";
+
+/* ---------------- punch: one round button ---------------- */
+function mainPlace(){return S.places.find(p=>p.main)||S.places[0];}
+function isMainPlace(n){return mainPlace().name===n;}
+function placeColor(n){const p=S.places.find(x=>x.name===n);return p&&p.color?p.color:"var(--muted)";}
+// The place the next shift is filed under: the regular job, unless another
+// place was picked for this one shift.
+function nextPlaceName(){const n=S.nextPlace;return (n&&S.places.some(p=>p.name===n))?n:mainPlace().name;}
+function toMin(t){const[a,b]=String(t).split(":").map(Number);return a*60+b;}
+function nowMin(){const n=new Date();return n.getHours()*60+n.getMinutes();}
+// There is no "you should have started by now" any more: on casual work most
+// days are not work days, so that reminder fired almost entirely on days off.
+function dueToEnd(){const st=S.settings;return !!(st.remindOn&&S.active&&nowMin()>toMin(st.remindEnd)&&liveMins()<16*60);}
+
+function renderPunch(){
+  const host=$("#punchHost");
+  // the big button belongs to the home screen only — on the other tabs it was
+  // a full screen of scrolling before you reached what you came for
+  if(S.tab!=="home"){ host.innerHTML=""; return; }
+  const a=S.active, c=dayCalc(key(new Date()));
+  const chev='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  let h;
+  if(a){
+    const adhoc=!isMainPlace(a.place);
+    const due=dueToEnd();
+    // no progress ring: it used to fill toward a standard day, which no longer
+    // means anything here. The elapsed time is the fact worth showing.
+    h='<div class="punch live'+(adhoc?" adhoc":"")+'">'
+     +'<div class="punch-state"><span class="pulse"></span>'+(adhoc?"עובד ב"+esc(a.place):"במשמרת")+' · מאז '+fmtClock(new Date(a.start))+'</div>'
+     +'<button class="orb run'+(due?" due":"")+'" id="orb" aria-label="סיימתי לעבוד">'
+       +'<span class="orb-in"><span class="orb-time num" id="liveClock">'+fmtHM(liveMins())+'<small id="liveSec">:00</small></span>'
+       +'<span class="orb-left" id="orbLeft">'+(due?"עברה שעת הסיום":"השעון רץ")+'</span>'
+       +'<span class="orb-stop"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" rx="2"/></svg>סיימתי</span></span>'
+     +'</button>'
+     +'<button class="place-chip" id="placeChip" aria-label="החלפת מקום עבודה"><span class="dotc" style="background:'+placeColor(a.place)+'"></span><span class="pn">'+esc(a.place)+'</span>'+chev+'</button>'
+     +'<button class="early-link" id="earlyStop">סיימתי מוקדם יותר</button>'
+     +'</div>';
+  }else{
+    const near=!!(S.settings.geoOn&&geoMsg&&!c.count);
+    const state = c.count ? "עבדת היום "+fmtHM(c.net)+" נטו"
+      : near ? "נראה שאתה במקום העבודה"
+      : "מוכן להתחיל";
+    const pn=nextPlaceName();
+    h='<div class="punch idle'+(near?" late":"")+'">'
+     +'<div class="punch-state">'+state+'</div>'
+     +'<button class="orb go" id="orb" aria-label="הגעתי לעבודה">'
+       +'<span class="halo" aria-hidden="true"></span><span class="halo h2" aria-hidden="true"></span>'
+       +'<span class="orb-in"><span class="orb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>'
+       +'<span class="orb-lbl">'+(c.count?"עוד משמרת":"הגעתי")+'</span>'
+       +'<span class="orb-sub">לחיצה אחת ומתחילים</span></span>'
+     +'</button>'
+     +'<button class="place-chip" id="placeChip" aria-label="בחירת מקום עבודה"><span class="dotc" style="background:'+placeColor(pn)+'"></span><span class="pn">'+esc(pn)+'</span>'+chev+'</button>'
+     +'</div>';
+  }
+  host.innerHTML=h;
+  $("#orb").onclick=()=>{ if(S.active) clockOut(); else startShift(); };
+  $("#placeChip").onclick=openPlacePicker;
+  const es=$("#earlyStop"); if(es) es.onclick=openEarlyStop;
+}
+
+// The punch-clock moment: a stamp lands on the card and the phone taps back.
+function stamp(text,kind){
+  const p=$("#punchHost .punch"); if(!p) return;
+  const s=el('<div class="stamp'+(kind==="out"?" out":"")+'" role="status">'+esc(text)+'</div>');
+  p.appendChild(s);
+  try{ if(navigator.vibrate) navigator.vibrate(kind==="out"?[40,60,40]:70); }catch(e){}
+  setTimeout(()=>s.remove(),2100);
+}
+
+/* ---------------- actions ---------------- */
+function startShift(){const n=nextPlaceName();clockIn(n,isMainPlace(n)?"main":"adhoc");}
+function clockIn(place,kind){
+  if(S.active){toast("כבר יש משמרת פתוחה");return;}
+  const now=new Date();
+  S.active={id:uid(),start:now.toISOString(),place:place,kind:kind||"main"};
+  dismissed.start=1; geoMsg=""; save(); render(); syncNative();
+  stamp("נרשם "+fmtClock(now),"in");
+  if(!NATIVE) notify("השעון התחיל","מתעד נוכחות ב"+place);
+}
+function clockOut(){
+  const a=S.active; if(!a)return;
+  const end=new Date(), start=new Date(a.start);
+  if(end-start<60000){
+    ask("פחות מדקה עברה","למחוק את המשמרת במקום לרשום אותה?","מחק","רשום בכל זאת").then(v=>{
+      if(v){S.active=null;save();render();toast("נמחק");}else finishOut(a,end);});
+    return;
+  }
+  finishOut(a,end);
+}
+// For the shift that ended a while ago and only got switched off now — finishing
+// late at the same place is the normal case, and recording "now" inflates the day.
+function openEarlyStop(){
+  const a=S.active; if(!a){toast("השעון לא רץ");return;}
+  const start=new Date(a.start);
+  const backs=[15,30,45,60,90,120];
+  const chip=(mins)=>{
+    const t=new Date(Date.now()-mins*60000);
+    const ok=t>start;
+    return '<button class="eback'+(ok?"":" off")+'"'+(ok?'':' disabled')+' data-m="'+mins+'">'
+      +'<span class="el">'+(mins<60?"לפני "+mins+" דק׳":mins===60?"לפני שעה":mins===90?"לפני שעה וחצי":"לפני שעתיים")+'</span>'
+      +'<span class="et num">'+fmtClock(t)+'</span></button>';
+  };
+  sheet({
+    title:"מתי באמת סיימת?",
+    sub:"השעון רץ מאז "+fmtClock(start)+". בחר את שעת הסיום האמיתית.",
+    body:'<div class="eback-grid">'+backs.map(chip).join("")+'</div>'
+      +'<div class="f1" style="margin-top:12px"><label class="lb" for="exEnd">או שעה מדויקת</label>'
+      +'<input class="inp" id="exEnd" type="datetime-local" value="'+toLocalInput(new Date().toISOString())+'"></div>',
+    ok:"שמור", cancel:"ביטול",
+    onMount:(root)=>{
+      root.querySelectorAll(".eback:not(.off)").forEach(b=>b.onclick=()=>{
+        const end=new Date(Date.now()-Number(b.dataset.m)*60000);
+        closeSheet(); finishOut(a,end);
+      });
+    },
+    onOk:(root)=>{
+      const v=fromLocalInput(root.querySelector("#exEnd").value);
+      if(!v){toast("שעה לא תקינה");return false;}
+      const end=new Date(v);
+      if(end<=start){toast("שעת הסיום חייבת להיות אחרי ההתחלה");return false;}
+      if(end-Date.now()>60000){toast("אי אפשר לסיים בעתיד");return false;}
+      finishOut(a,end);
+      return true;
+    }
+  });
+}
+// quiet: used when switching place mid-shift, where the new shift's stamp is the news
+function finishOut(a,end,quiet){
+  const e={id:a.id,date:shiftDateKey(a.start,end.toISOString()),start:a.start,end:end.toISOString(),
+    place:a.place,type:"work",note:""};
+  S.entries.push(e); S.active=null; S.nextPlace=null; dismissed.end=1; save(); render(); syncNative();
+  if(quiet) return;
+  const c=dayCalc(e.date);
+  stamp("יצאת "+fmtClock(end),"out");
+  toast(fmtHM(rawMins(e))+" ברוטו · "+fmtHM(c.net)+" נטו היום");
+}
+// Replaces the old on/off switch: pick where this shift is, or move a running
+// shift to another place. Same ability, one start button instead of two.
+function openPlacePicker(){
+  const a=S.active, cur=a?a.place:nextPlaceName();
+  const list=[mainPlace()].concat(S.places.filter(p=>!p.main));
+  sheet({
+    title:a?"עברת למקום אחר?":"איפה אתה עובד?",
+    sub:a?"המשמרת ב"+a.place+" תיסגר עכשיו, ותיפתח חדשה במקום שתבחר.":"השעון יספור את השעות במקום שתבחר. אחרי שתסיים, זה חוזר לעבודה הקבועה.",
+    body:'<div class="plist">'+list.map(p=>'<button class="pick'+(p.name===cur?" on":"")+'" data-n="'+esc(p.name)+'">'
+        +'<span class="dotc" style="background:'+(p.color||"var(--muted)")+'"></span><span>'+esc(p.name)+'</span>'
+        +(p.main?'<span class="tag">קבוע</span>':'')+'</button>').join("")+'</div>'
+      +'<div class="f1" style="margin-top:14px"><label class="lb" for="newPl">או מקום חדש</label>'
+      +'<input class="inp" id="newPl" type="text" placeholder="אולם אירועים בראשון" autocomplete="off"></div>',
+    ok:a?"עבור למקום":"בחר",
+    onMount:(root)=>{
+      root.querySelectorAll(".pick").forEach(b=>b.onclick=()=>{
+        root.querySelectorAll(".pick").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+        root.querySelector("#newPl").value="";});
+    },
+    onOk:(root)=>{
+      const typed=(root.querySelector("#newPl").value||"").trim().slice(0,40);
+      const on=root.querySelector(".pick.on");
+      const n=typed||(on?on.dataset.n:cur);
+      if(typed&&!S.places.some(p=>p.name===typed)) S.places.push({id:uid(),name:typed,color:"#5B4B8A",rate:null});
+      if(a){
+        if(n===a.place) return true;
+        finishOut(a,new Date(),true);
+        clockIn(n,isMainPlace(n)?"main":"adhoc");
+      }else{
+        S.nextPlace=isMainPlace(n)?null:n; save(); renderPunch();
+      }
+      return true;
+    }
+  });
+}
+// First run: two short questions instead of example data that looks like yours.
+function openOnboarding(){
+  const st=S.settings;
+  sheet({
+    title:"ברוך הבא",
+    sub:"שתי שאלות קצרות, ואחריהן הכפתור מוכן.",
+    body:'<div class="splash">'+logoSVG(64)+'<div class="wm">פאנץ׳</div></div>'
+      +'<div class="f1"><label class="lb" for="obRate">כמה אתה מקבל לשעה? (אפשר לדלג)</label><input class="inp" id="obRate" type="number" inputmode="decimal" min="0" max="99999" value="'+(st.rate==null?"":st.rate)+'"></div>'
+      +'<div class="f1"><label class="lb" for="obPlace">איפה אתה עובד בדרך כלל?</label><input class="inp" id="obPlace" type="text" value="'+esc(mainPlace().name)+'"></div>',
+    ok:"בוא נתחיל", cancel:"אחר כך",
+    onOk:(root)=>{
+      const r=parseFloat(root.querySelector("#obRate").value);
+      st.rate=isFinite(r)&&r>0?Math.min(99999,r):null;   // blank simply hides the money
+      const mp=mainPlace(), old=mp.name, pl=(root.querySelector("#obPlace").value||"").trim().slice(0,40);
+      if(pl&&pl!==old){ mp.name=pl; S.entries.forEach(e=>{if(e.place===old)e.place=pl;}); }
+      S.onboard=false; save(); render();
+      toast("הכול מוכן. לחץ על הכפתור כשתגיע לעבודה");
+      return true;
+    },
+    onCancel:()=>{S.onboard=false;save();}
+  });
+}
+function openFix(){
+  const a=S.active; if(!a)return;
+  sheet({title:"תיקון משמרת פתוחה",sub:"השעון רץ מאז "+new Date(a.start).toLocaleString("he-IL")+". מתי באמת סיימת?",
+    body:'<div class="f2"><div><label class="lb">התחלה</label><input class="inp" id="fxS" type="datetime-local" value="'+toLocalInput(a.start)+'"></div>'
+      +'<div><label class="lb">סיום</label><input class="inp" id="fxE" type="datetime-local" value="'+toLocalInput(new Date().toISOString())+'"></div></div>',
+    ok:"שמור", extra:{label:"מחק את המשמרת",cls:"b-bad",fn:()=>{S.active=null;save();render();toast("נמחק");return true;}},
+    onOk:(root)=>{
+      const s=fromLocalInput(root.querySelector("#fxS").value), e=fromLocalInput(root.querySelector("#fxE").value);
+      if(!s||!e||new Date(e)<=new Date(s)){toast("שעת הסיום חייבת להיות אחרי ההתחלה");return false;}
+      S.entries.push({id:uid(),date:shiftDateKey(s,e),start:s,end:e,place:a.place,type:"work",note:""});
+      S.active=null;dismissed.stale=1;save();render();toast("תוקן");return true;}});
+}
+
+/* ---------------- views ---------------- */
+const TABS=[
+  {id:"home",label:"היום",icon:'<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>'},
+  {id:"cal",label:"החודש",icon:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>'},
+  {id:"set",label:"הגדרות",icon:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M21.5 12h-3M5.5 12h-3M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1M18.7 18.7l-2.1-2.1M7.4 7.4L5.3 5.3"/>'}
+];
+function goTab(t){S.tab=t;S.calOffset=0;save();renderPunch();renderView();renderNav();renderFoot();window.scrollTo(0,0);}
+function renderNav(){
+  $("#nav").innerHTML=TABS.map(t=>'<button data-t="'+t.id+'"'+(S.tab===t.id?' aria-current="page"':'')
+    +'><svg viewBox="0 0 24 24">'+t.icon+'</svg><span>'+t.label+'</span></button>').join("");
+  $("#nav").querySelectorAll("button").forEach(b=>b.onclick=()=>goTab(b.dataset.t));
+}
+function renderView(){
+  const v=$("#view");
+  if(S.tab==="home") v.innerHTML=viewHome();
+  else if(S.tab==="cal") v.innerHTML=viewMonth();
+  else v.innerHTML=viewSet();
+  wireView();
+}
+
+/* ---- home: the month in one tappable line ---- */
+function viewHome(){
+  const m=monthCalc(0);
+  return '<button class="mstat" id="goMonth">'
+    +'<span class="r1"><span class="mn">'+HE_MON[m.m]+'</span>'
+      +'<span class="val num">'+fmtHM(m.net)+'<small>שעות</small></span></span>'
+    +'<span class="r2"><span>'+(m.worked?plural(m.worked,"יום עבודה אחד","ימי עבודה")
+        +(m.pay!=null?' · '+money(m.pay):''):'עוד לא עבדת החודש')+'</span>'
+      +'<span class="go">לפירוט<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></span>'
+    +'</button>';
+}
+
+/* ---- month: calendar, totals, chart and entries for one month ---- */
+function viewMonth(){
+  const m=monthCalc(S.calOffset);
+  // The entries list used to repeat every day the calendar already shows, and it
+  // was the longest thing on the screen. Tapping a day opens the same records.
+  return viewCal(m)+viewMonthStats(m);
+}
+function viewMonthStats(m){
+  const st=S.settings;
+  const monthName=HE_MON[m.m]+" "+m.y;
+  const ot=m.t1+m.t2;
+  const lrow=(k,v,cls)=>'<div class="lrow"><span class="k">'+k+'</span><span class="dots"></span><span class="v num'+(cls?" "+cls:"")+'">'+v+'</span></div>';
+
+  // Two answers, both facts rather than a score: how long you worked, and what
+  // it is worth. Casual work has no target to fall short of.
+  let h='<div class="hero">'
+   +'<div class="hero-eyebrow"><span class="m">סיכום '+monthName+'</span>'
+     +'<span class="d num">'+plural(m.worked,"יום עבודה אחד","ימי עבודה")+'</span></div>'
+   +'<div class="hero-num num">'+fmtHM(m.net)+'<span class="of">שעות נטו</span></div>'
+   +(m.pay!=null?'<div class="hero-pay num">'+money(m.pay)+'</div>':'')
+   +'<div class="hero-sub">'+(m.worked
+      ?'ממוצע <b class="num">'+fmtHM(m.net/m.worked)+'</b> ליום עבודה'
+      :'אין עדיין רישומים בחודש הזה.')+'</div>'
+
+   // the big number answers the question; the arithmetic behind it waits
+   +'<details class="adv"'+(detOpen?" open":"")+'><summary>פירוט</summary>'
+   +'<div class="ledger" style="margin-top:0;border-top:0">'
+     +lrow("שעות ברוטו",fmtHM(m.raw))
+     +lrow("ניכוי הפסקות",(m.brk>0?"−":"")+fmtHM(m.brk),"mut")
+     +(st.otEnabled&&ot>0?lrow("מתוכן שעות נוספות",fmtHM(ot),"sig"):"")
+     +(m.pay!=null&&st.rate!=null?lrow("תעריף בסיס",money(st.rate)+" לשעה","mut"):"")
+   +'</div></details>'
+   // Both act on the month on screen. The export used to live in settings, where
+   // it always produced the current month — switching tabs resets calOffset.
+   +'<div class="month-acts">'
+     +'<button class="share-btn" id="expCsvMonth"><svg viewBox="0 0 24 24" aria-hidden="true">'
+       +'<path d="M12 3v12M12 15l-4-4M12 15l4-4M5 17v2.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V17"/>'
+       +'</svg>ייצוא לאקסל</button>'
+     +'<button class="share-btn" id="shareMonth"><svg viewBox="0 0 24 24" aria-hidden="true">'
+       +'<path d="M12 16V4M12 4L8 8M12 4l4 4M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14"/>'
+       +'</svg>שתף</button>'
+   +'</div>'
+   +'</div>';
+
+  return h;
+}
+/* ---- calendar ---- */
+function viewCal(m){
+  const st=S.settings;
+  const first=new Date(m.y,m.m,1).getDay();
+  const today=new Date(), todayK=key(today);
+  const weeks=Math.floor((first+m.days-1)/7)+1;
+  let cells="";
+  // built week by week so each row can end with its own total — it reads like a timesheet
+  for(let w=0;w<weeks;w++){
+    let wk=0;
+    for(let c=0;c<7;c++){
+      const n=w*7+c-first+1;
+      if(n<1||n>m.days){cells+='<div class="cell pad"></div>';continue;}
+      const d=m.perDay[n-1], dt=new Date(m.y,m.m,n), k=d.k;
+      const fut=dt>today&&k!==todayK;
+      let cls="cell", txt="";
+      if(d.net>0){
+        if(st.otEnabled&&d.net>st.otBase*60){cls+=" ot";}
+        else{ // shaded against the longest day of this month, not a fixed quota
+          const f=m.peak>0?d.net/m.peak:0;
+          cls+=" work"+(f>=.85?" w3":f>=.5?" w2":"");}
+        txt=fmtHM(d.net);}
+      if(k===todayK)cls+=" today";
+      if(fut)cls+=" fut";
+      wk+=d.net;
+      cells+='<button class="'+cls+'" data-k="'+k+'"><span class="d num">'+n+'</span>'
+        +(txt?'<span class="h">'+txt+'</span>':'')+'</button>';
+    }
+    cells+='<div class="wsum'+(wk?'':' zero')+'">'+(wk?fmtHM(wk):'—')+'</div>';
+  }
+  const canNext=S.calOffset<0;
+  return '<div class="sec" style="margin-top:20px">'
+   +'<div class="cal-nav"><button id="calPrev" aria-label="חודש קודם">›</button>'
+   +'<span class="m">'+HE_MON[m.m]+' '+m.y+'</span>'
+   +'<span style="display:flex;gap:6px">'
+     +'<button id="addManual" aria-label="הוספת רישום ידני">+</button>'
+     +'<button id="calNext" aria-label="חודש הבא" '+(canNext?"":'disabled style="opacity:.3"')+'>‹</button></span></div>'
+   +'<div class="cal">'+HE_DOW.map(d=>'<div class="dow">'+d+'</div>').join("")
+     +'<div class="dow sum">סה״כ</div>'+cells+'</div>'
+   +'</div>';
+}
+
+/* ---- settings ---- */
+// these blocks re-render on every change, so their open state is kept here
+let advOpen=false, detOpen=false;
+function viewSet(){
+  const st=S.settings;
+  const row=(n,hint,ctrl)=>'<div class="fld"><div class="fl"><div class="n">'+n+'</div>'+(hint?'<div class="h">'+hint+'</div>':'')+'</div>'+ctrl+'</div>';
+  const numI=(id,v,step,min)=>'<input type="number" id="'+id+'" value="'+(v==null?"":v)+'" step="'+(step||1)+'" min="'+(min==null?0:min)+'" inputmode="decimal">';
+  const sw=(id,on)=>'<button class="sw-sm" id="'+id+'" role="switch" aria-checked="'+(on?"true":"false")+'"><i></i></button>';
+
+  // Four rows. These are the only settings that answer a question the app asks
+  // every day; everything else is decided once, so it waits behind the fold.
+  return '<div class="sec">'
+  +'<div class="set-grp"><div class="set">'
+   +(NATIVE?row("נעילה בכניסה",
+        LOCK.can?"טביעת אצבע או קוד המכשיר לפני פתיחת האפליקציה"
+                :(LOCK.why||"לא זמין במכשיר הזה"),
+        sw("sLock",!!LOCK.on)):"")
+   +((NATIVE&&!LOCK.can&&LOCK.fix)
+       ?'<button class="fld btn" id="fixLock"><div class="fl"><div class="n">הגדר נעילה בטלפון</div>'
+        +'<div class="h">נפתחות ההגדרות של האייפון — אחרי שתגדיר, חזור לכאן</div></div><span class="arw">‹</span></button>'
+       :"")
+   +row("ניכוי הפסקה יומי","יורד אוטומטית מכל יום עבודה",numI("sBrk",st.breakHours,0.25))
+   +row("הזכר לי אם שכחתי לכבות",NATIVE?"התראה בערב אם השעון עדיין רץ":"התראה כשהאפליקציה פתוחה",sw("sRem",st.remindOn))
+   +row(NATIVE?"התראה כשמגיעים לעבודה":"זיהוי הגעה אוטומטי",
+        NATIVE?"הטלפון ישאל אם להפעיל את השעון, וגם אם לכבות ביציאה":"כשתפתח את האפליקציה ליד מקום העבודה, אציע להתחיל",
+        sw("sGeo",st.geoOn))
+   +(st.geoOn?'<button class="fld btn" id="setGeo"><div class="fl"><div class="n">'+(st.geo?"עדכן את מיקום העבודה":"שמור את המיקום הנוכחי")+'</div><div class="h">'+(st.geo?"נשמר · רדיוס "+st.geoRadius+" מטר":"עמוד במקום העבודה ולחץ כאן")+'</div></div><span class="arw">‹</span></button>':"")
+   +((NATIVE&&st.geoOn)?permRows():"")
+  +'</div></div>'
+
+  // everything below is set once and then forgotten, so it stays folded away
+  +'<details class="adv"'+(advOpen?" open":"")+'><summary>הגדרות מתקדמות</summary>'
+
+  +'<div class="set-grp"><h3>השם שלי</h3><div class="set">'
+   +row("שם לדוחות","מופיע בראש המסך, בייצוא לאקסל ובסיכום שאתה משתף",
+        '<input type="text" id="sOwner" value="'+esc(st.ownerName||"")+'" maxlength="40" placeholder="השם שלך">')
+  +'</div></div>'
+
+  +(st.remindOn?'<div class="set-grp"><h3>שעת התזכורת</h3><div class="set">'
+   +row("אם השעון עדיין רץ אחרי","",'<input type="time" id="sRe" value="'+st.remindEnd+'">')
+   +(NATIVE?"":'<button class="fld btn" id="askNotif"><div class="fl"><div class="n">אפשר התראות מערכת</div><div class="h" id="notifState">'+notifStateText()+'</div></div><span class="arw">‹</span></button>')
+  +'</div></div>':"")
+
+  +'<div class="set-grp"><h3>שעות נוספות</h3><div class="set">'
+   +row("חשב שעות נוספות",pctOf(st.otMul1)+" אחרי "+st.otBase+"ש׳, "+pctOf(st.otMul2)+" אחרי "+st.otTier2+"ש׳",sw("sOt",st.otEnabled))
+   +(st.otEnabled
+      ?row("מדרגה ראשונה מתחילה אחרי","שעות",numI("sOtB",st.otBase,0.5))
+       +row("התעריף שלה","אחוז מהשכר הרגיל",numI("sOtM1",Math.round(st.otMul1*100),5))
+       +row("מדרגה שנייה מתחילה אחרי","שעות",numI("sOtT",st.otTier2,0.5))
+       +row("התעריף שלה","אחוז מהשכר הרגיל",numI("sOtM2",Math.round(st.otMul2*100),5))
+      :"")
+  +'</div></div>'
+
+  +'<div class="set-grp"><h3>שכר</h3><div class="set">'
+   +row("תעריף לשעה (CHF)","השאר ריק אם לא רוצה לראות כסף",numI("sRate",st.rate,0.5))
+   +'<button class="fld btn" id="managePlaces"><div class="fl"><div class="n">מקומות עבודה</div><div class="h">'+plural(S.places.length,"מקום אחד","מקומות")+' · אפשר תעריף שונה לכל אחד</div></div><span class="arw">‹</span></button>'
+  +'</div></div>'
+
+  +'<div class="set-grp"><h3>תצוגה</h3><div class="set">'
+   +row("מצב תצוגה",null,'<div class="seg" id="segTheme">'
+     +['auto','light','dark'].map(t=>'<button data-v="'+t+'" aria-pressed="'+(st.theme===t?"true":"false")+'">'+({auto:"אוטומטי",light:"בהיר",dark:"כהה"}[t])+'</button>').join("")+'</div>')
+  +'</div></div>'
+
+  +'<div class="set-grp"><h3>ייצוא וגיבוי</h3><div class="set">'
+   // the CSV export lives on the month screen now: here it could only ever
+   // produce the current month, because changing tabs resets calOffset
+   +'<button class="fld btn" id="expJson"><div class="fl"><div class="n">גיבוי מלא</div><div class="h">שמור קובץ גיבוי — הנתונים יושבים רק במכשיר הזה</div></div><span class="arw">‹</span></button>'
+   +'<button class="fld btn" id="impJson"><div class="fl"><div class="n">שחזור מגיבוי</div><div class="h">טען קובץ גיבוי שיצרת</div></div><span class="arw">‹</span></button>'
+   +'<button class="fld btn" id="wipe"><div class="fl"><div class="n danger">מחיקת כל הנתונים</div><div class="h">אין דרך חזרה בלי גיבוי</div></div><span class="arw">‹</span></button>'
+  +'</div></div>'
+
+  // which build is actually installed — the first thing worth knowing when
+  // something "doesn't work" on the phone but works everywhere else
+  +'<div style="text-align:center;font-size:var(--t-xs);color:var(--muted);padding:4px 0 2px">'
+   +'פאנץ׳ '+(NATIVE?esc(nativeVersion()):'(דפדפן)')+'</div>'
+
+  +'</details></div>';
+}
+function nativeVersion(){ try{ return TC.appVersion()||"—"; }catch(e){ return "—"; } }
+// Honest state: what Android actually allows right now, and one button to fix it.
+function permRows(){
+  const mark=v=>v?"✓":"✗";
+  const need=!NPERM.notif||!NPERM.fine||!NPERM.background;
+  const hint=(NPERM.fine&&!NPERM.background)
+    ? 'צריך לבחור "לאפשר כל הזמן" במסך שייפתח — בלי זה אין התראות כשהאפליקציה סגורה'
+    : 'שתי בקשות קצרות';
+  return '<div class="fld"><div class="fl"><div class="n">הרשאות</div><div class="h">התראות '+mark(NPERM.notif)
+    +' · מיקום '+mark(NPERM.fine)+' · מיקום ברקע '+mark(NPERM.background)+'</div></div></div>'
+    +(need?'<button class="fld btn" id="askPerm"><div class="fl"><div class="n">אשר הרשאות</div><div class="h">'+hint+'</div></div><span class="arw">‹</span></button>':"");
+}
+function notifStateText(){
+  if(!("Notification" in window)) return "הדפדפן הזה לא תומך בהתראות מערכת";
+  if(Notification.permission==="granted") return "פעיל ✓ — עובד כשהאפליקציה פתוחה";
+  if(Notification.permission==="denied") return "נחסם — צריך לאפשר בהגדרות הדפדפן";
+  return "לא מאושר — לחץ כדי לאשר";
+}
+
+/* ---------------- wiring ---------------- */
+function wireView(){
+  const on=(sel,fn,ev)=>{const e=$(sel);if(e)e.addEventListener(ev||"click",fn);};
+  if(S.tab==="home"){ on("#goMonth",()=>goTab("cal")); return; }
+  if(S.tab==="cal"){
+    on("#calPrev",()=>{S.calOffset--;save();renderView();});
+    on("#calNext",()=>{if(S.calOffset<0){S.calOffset++;save();renderView();}});
+    $("#view").querySelectorAll(".cell[data-k]").forEach(b=>b.onclick=()=>openDay(b.dataset.k));
+    // a manual entry lands on today for this month, or on the 1st of an earlier month
+    on("#addManual",()=>{const r=monthRange(S.calOffset);openDay(S.calOffset===0?key(new Date()):key(new Date(r.y,r.m,1)));});
+    $("#view").querySelectorAll(".row[data-e]").forEach(b=>b.onclick=()=>editEntry(b.dataset.e));
+    $("#view").querySelectorAll(".row[data-mark]").forEach(b=>b.onclick=()=>openDay(b.dataset.mark));
+    on("#shareMonth",shareMonth);
+    // exports the month being displayed, not whatever month it is today
+    on("#expCsvMonth",()=>exportCSV(S.calOffset));
+    const detS=$("#view .adv>summary"); if(detS) detS.onclick=()=>{detOpen=!detOpen;};
+    return;
+  }
+  if(S.tab!=="set") return;
+  const st=S.settings;
+  const bindNum=(id,k,min,max,cb)=>{const e=$("#"+id);if(!e)return;
+    e.onchange=()=>{let v=parseFloat(e.value);
+      if(isNaN(v)){if(k==="rate"){st.rate=null;save();renderView();return;} v=min||0;}
+      v=Math.max(min==null?0:min,Math.min(max==null?1e6:max,v));
+      st[k]=v;save();(cb?cb():renderView());};};
+  // the toggle event fires after the element is replaced by a re-render, so the
+  // state is taken from the summary's own click instead
+  const advS=$("#view .adv>summary"); if(advS) advS.onclick=()=>{advOpen=!advOpen;};
+  bindNum("sBrk","breakHours",0,8);
+  const ow=$("#sOwner");
+  if(ow) ow.onchange=()=>{ st.ownerName=ow.value.trim().slice(0,40); save(); renderToday(); };
+  bindNum("sOtB","otBase",1,24);
+  bindNum("sOtT","otTier2",1,24);
+  // the multipliers are stored as factors but typed as percentages
+  ["sOtM1","sOtM2"].forEach((id,i)=>{const e=$("#"+id);if(!e)return;
+    e.onchange=()=>{let v=parseFloat(e.value);
+      if(!isFinite(v)||v<100){toast("אחוז לא יכול להיות פחות מ־100");renderView();return;}
+      st[i?"otMul2":"otMul1"]=Math.min(400,v)/100;save();renderView();};});
+  bindNum("sRate","rate",0,99999);
+  const bindSw=(id,k,cb)=>{const e=$("#"+id);if(!e)return;
+    e.onclick=()=>{st[k]=!st[k];save();if(cb)cb();renderView();};};
+  bindSw("sOt","otEnabled"); bindSw("sRem","remindOn");
+  // the lock is native state, not a setting in the card, so it bypasses bindSw
+  const lk=$("#sLock");
+  if(lk) lk.onclick=()=>{
+    if(!LOCK.can&&!LOCK.on){ toast(LOCK.why||"נעילה לא זמינה במכשיר הזה"); return; }
+    try{ TC.setLock(!LOCK.on); }catch(e){ toast("לא הצלחתי לשנות את הנעילה"); }
+  };
+  on("#fixLock",()=>{ try{ TC.openSecuritySettings(); }catch(e){} });
+  bindSw("sGeo","geoOn",()=>{
+    if(st.geoOn&&!st.geo) setTimeout(captureGeo,100);
+    if(NATIVE&&!st.geoOn){ try{TC.clearHome();}catch(e){} }
+    if(NATIVE&&st.geoOn){ refreshPerms(); try{TC.askPerms();}catch(e){} }
+  });
+  on("#askPerm",()=>{ try{TC.askPerms();}catch(e){} });
+  const re=$("#sRe"); if(re) re.onchange=()=>{st.remindEnd=re.value;save();scheduleNotifs();};
+  const seg=$("#segTheme");
+  if(seg) seg.querySelectorAll("button").forEach(b=>b.onclick=()=>{st.theme=b.dataset.v;save();applyTheme();renderView();});
+  on("#askNotif",async()=>{
+    if(!("Notification" in window)){toast("הדפדפן לא תומך בהתראות");return;}
+    try{await Notification.requestPermission();}catch(e){}
+    renderView();scheduleNotifs();
+  });
+  on("#setGeo",captureGeo);
+  on("#managePlaces",openPlaces);
+  on("#expCsv",exportCSV); on("#expJson",exportJSON); on("#impJson",importJSON);
+  on("#wipe",()=>ask("למחוק הכל?","כל הרישומים, ההגדרות והמקומות יימחקו מהמכשיר. ודא שיש לך גיבוי.","מחק הכל","ביטול")
+    .then(v=>{if(v){localStorage.removeItem(KEY);S=JSON.parse(JSON.stringify(DEF));S.tab="home";save();render();toast("הכל נמחק");setTimeout(openOnboarding,400);}}));
+}
+
+/* ---------------- day / entry editing ---------------- */
+// Vacation / sick / holiday marking is gone with the monthly target: its only
+// job was to shave a standard day off a quota that no longer exists.
+function openDay(k){
+  const c=dayCalc(k), es=entriesOf(k);
+  const list=es.map(e=>'<button class="row" data-e="'+e.id+'" style="border:1px solid var(--line);border-radius:10px;margin-bottom:6px"><span class="bar"></span>'
+    +'<div class="mid"><div class="p">'+esc(e.place)+'</div><div class="t">'+fmtClock(new Date(e.start))+' – '+fmtClock(new Date(e.end))+'</div></div>'
+    +'<div class="end"><div class="hh">'+fmtHM(rawMins(e))+'</div></div></button>').join("");
+  sheet({
+    title:fmtDayLabel(k),
+    sub:es.length?('נטו '+fmtHM(c.net)+' · ברוטו '+fmtHM(c.raw)+(c.brk?' · פחות הפסקה '+fmtHM(c.brk):'')):'אין רישומים ביום הזה.',
+    body:(list?'<div style="margin-bottom:4px">'+list+'</div>'
+       :'<div class="empty" style="padding:6px 4px 10px;text-align:start">אפשר להוסיף שעות ליום הזה ידנית.</div>'),
+    ok:"הוסף רישום ידני", cancel:"סגור",
+    onMount:(root)=>{
+      root.querySelectorAll(".row[data-e]").forEach(b=>b.onclick=()=>{closeSheet();setTimeout(()=>editEntry(b.dataset.e),60);});
+    },
+    onOk:()=>{closeSheet();setTimeout(()=>editEntry(null,k),60);return false;}
+  });
+}
+function editEntry(id,dateK){
+  const e=id?S.entries.find(x=>x.id===id):null;
+  const now=new Date();
+  const dk=dateK||(e?e.date:key(now));
+  const d=parseKey(dk);
+  const defS=e?e.start:iso(d.getFullYear(),d.getMonth(),d.getDate(),8,0);
+  const defE=e?e.end:iso(d.getFullYear(),d.getMonth(),d.getDate(),17,0);
+  const opts=S.places.map(p=>'<option value="'+esc(p.name)+'"'+((e&&e.place===p.name)?" selected":"")+'>'+esc(p.name)+'</option>').join("");
+  sheet({
+    title:e?"עריכת רישום":"רישום חדש",
+    sub:e?"שנה שעות, מקום או הערה — או מחק את הרישום.":"מוסיף יום שלא נרשם, או משמרת ששכחת.",
+    body:'<div class="f2"><div><label class="lb" for="eS">כניסה</label><input class="inp" id="eS" type="datetime-local" value="'+toLocalInput(defS)+'"></div>'
+      +'<div><label class="lb" for="eE">יציאה</label><input class="inp" id="eE" type="datetime-local" value="'+toLocalInput(defE)+'"></div></div>'
+      +'<div class="f1"><label class="lb" for="eP">מקום</label><select class="inp" id="eP">'+opts+'<option value="__new">+ מקום חדש…</option></select></div>'
+      +'<div class="f1" id="newPWrap" hidden><label class="lb" for="ePN">שם המקום החדש</label><input class="inp" id="ePN" type="text" placeholder="שם המקום"></div>'
+      +'<div class="f1"><label class="lb" for="eN">הערה</label><input class="inp" id="eN" type="text" value="'+esc(e?e.note:"")+'" placeholder="לא חובה"></div>'
+      +'<div id="eCalc" style="font-size:12.5px;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.6"></div>',
+    ok:"שמור",
+    extra:e?{label:"מחק",cls:"b-bad",fn:()=>{S.entries=S.entries.filter(x=>x.id!==id);save();render();toast("הרישום נמחק");return true;}}:null,
+    onMount:(root)=>{
+      const sel=root.querySelector("#eP"), wrap=root.querySelector("#newPWrap");
+      sel.onchange=()=>{wrap.hidden=sel.value!=="__new";if(!wrap.hidden)root.querySelector("#ePN").focus();};
+      const upd=()=>{
+        const a=fromLocalInput(root.querySelector("#eS").value), b=fromLocalInput(root.querySelector("#eE").value);
+        const box=root.querySelector("#eCalc");
+        if(!a||!b||new Date(b)<=new Date(a)){box.innerHTML='<span style="color:var(--bad)">שעת היציאה חייבת להיות אחרי הכניסה.</span>';return;}
+        const mins=(new Date(b)-new Date(a))/6e4;
+        const others=entriesOf(key(new Date(a))).filter(x=>x.id!==id).reduce((s,x)=>s+rawMins(x),0);
+        const raw=others+mins, brk=dayBreak(raw);
+        box.innerHTML='משך הרישום <b class="num" style="color:var(--ink)">'+fmtHM(mins)+'</b>'
+          +(others?' · רישומים נוספים ביום <b class="num">'+fmtHM(others)+'</b>':'')
+          +'<br>נטו ליום אחרי ניכוי הפסקה: <b class="num" style="color:var(--ink)">'+fmtHM(Math.max(0,raw-brk))+'</b>'+(brk?' (−'+fmtHM(brk)+')':' (בלי ניכוי — יום קצר)');
+      };
+      root.querySelector("#eS").oninput=upd; root.querySelector("#eE").oninput=upd; upd();
+    },
+    onOk:(root)=>{
+      const a=fromLocalInput(root.querySelector("#eS").value), b=fromLocalInput(root.querySelector("#eE").value);
+      if(!a||!b||new Date(b)<=new Date(a)){toast("שעת היציאה חייבת להיות אחרי הכניסה");return false;}
+      let place=root.querySelector("#eP").value;
+      if(place==="__new"){
+        place=(root.querySelector("#ePN").value||"").trim();
+        if(!place){toast("צריך שם למקום החדש");return false;}
+        if(!S.places.some(p=>p.name===place)) S.places.push({id:uid(),name:place,color:"#5B4B8A",rate:null});
+      }
+      const note=(root.querySelector("#eN").value||"").trim();
+      if(e){Object.assign(e,{start:a,end:b,place,note,date:shiftDateKey(a,b)});}
+      else{S.entries.push({id:uid(),date:shiftDateKey(a,b),start:a,end:b,place,type:"work",note});}
+      if(S.demo){S.demo=false;}
+      save();render();toast(e?"נשמר":"נוסף רישום");return true;
+    }
+  });
+}
+function openPlaces(){
+  const rows=()=>S.places.map(p=>'<div class="place-row" data-id="'+p.id+'">'
+    +'<span class="sw" style="background:'+p.color+'"></span>'
+    +'<span class="pn">'+esc(p.name)+(p.main?' <span style="font-size:10.5px;color:var(--muted);font-weight:600">· ראשי</span>':'')+'</span>'
+    +'<input type="number" class="pRate" value="'+(p.rate==null?"":p.rate)+'" placeholder="CHF/ש׳" step="0.5" min="0" inputmode="decimal" style="width:76px;padding:6px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface-2);text-align:center;font-weight:700;font-size:13px">'
+    +(p.main?'':'<button class="del" aria-label="מחק">×</button>')+'</div>').join("");
+  sheet({title:"מקומות עבודה",sub:"תעריף ריק = משתמש בתעריף הכללי מההגדרות. מחיקת מקום לא מוחקת רישומים קיימים.",
+    body:'<div class="set" id="plList">'+rows()+'</div>'
+      +'<div class="f1" style="margin-top:12px"><label class="lb" for="npName">הוסף מקום</label>'
+      +'<div style="display:flex;gap:8px"><input class="inp" id="npName" type="text" placeholder="שם המקום"><button class="b-prim" id="npAdd" style="padding:0 18px;border-radius:10px;font-weight:800">הוסף</button></div></div>',
+    ok:"סיימתי", cancel:null,
+    onMount:(root)=>{
+      const refresh=()=>{root.querySelector("#plList").innerHTML=rows();bind();};
+      const bind=()=>{
+        root.querySelectorAll(".place-row").forEach(r=>{
+          const p=S.places.find(x=>x.id===r.dataset.id);
+          r.querySelector(".pRate").onchange=(ev)=>{const v=parseFloat(ev.target.value);
+            p.rate=isNaN(v)?null:Math.max(0,v);save();render();};
+          const d=r.querySelector(".del");
+          if(d)d.onclick=()=>{S.places=S.places.filter(x=>x.id!==p.id);save();refresh();render();};
+        });
+      };
+      bind();
+      root.querySelector("#npAdd").onclick=()=>{
+        const n=(root.querySelector("#npName").value||"").trim();
+        if(!n)return;
+        if(S.places.some(p=>p.name===n)){toast("המקום כבר קיים");return;}
+        S.places.push({id:uid(),name:n,color:"#5B4B8A",rate:null});
+        root.querySelector("#npName").value="";save();refresh();render();
+      };
+    },
+    onOk:()=>true
+  });
+}
+
+/* ---------------- sheet / dialogs ---------------- */
+let sheetEsc=null;
+function sheet(o){
+  closeSheet();
+  const host=$("#sheetHost");
+  const scrim=el('<div class="scrim"><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>'
+    +'<h3>'+esc(o.title)+'</h3>'+(o.sub?'<div class="sub">'+esc(o.sub)+'</div>':'')
+    +'<div id="sheetBody"></div>'
+    +'<div class="sheet-actions">'
+      +(o.cancel===null?'':'<button class="b-ghost" data-a="c">'+esc(o.cancel||"ביטול")+'</button>')
+      +(o.extra?'<button class="'+o.extra.cls+'" data-a="x">'+esc(o.extra.label)+'</button>':'')
+      +'<button class="b-prim" data-a="o">'+esc(o.ok||"אישור")+'</button>'
+    +'</div></div></div>');
+  scrim.querySelector("#sheetBody").innerHTML=o.body||"";
+  host.appendChild(scrim);
+  const root=scrim.querySelector(".sheet");
+  const close=(cancelled)=>{closeSheet();if(cancelled&&o.onCancel)o.onCancel();};
+  scrim.onclick=(ev)=>{if(ev.target===scrim)close(true);};
+  scrim.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{
+    const a=b.dataset.a;
+    if(a==="c")return close(true);
+    if(a==="x"){if(o.extra.fn(root)!==false)closeSheet();return;}
+    if(o.onOk(root)!==false)closeSheet();
+  });
+  sheetEsc=(ev)=>{if(ev.key==="Escape")close(true);};
+  document.addEventListener("keydown",sheetEsc);
+  if(o.onMount)o.onMount(root);
+}
+function closeSheet(){const h=$("#sheetHost");if(h)h.innerHTML="";
+  if(sheetEsc){document.removeEventListener("keydown",sheetEsc);sheetEsc=null;}}
+function ask(title,sub,okLbl,cancelLbl){
+  return new Promise(res=>{
+    sheet({title,sub,body:"",ok:okLbl||"אישור",cancel:cancelLbl||"ביטול",
+      onOk:()=>{res(true);return true;},onCancel:()=>res(false)});
+  });
+}
+let toastT=null;
+function toast(msg){
+  const h=$("#toastHost"); h.innerHTML='<div class="toast">'+esc(msg)+'</div>';
+  clearTimeout(toastT); toastT=setTimeout(()=>{h.innerHTML="";},2900);
+}
+
+/* ---------------- notifications ---------------- */
+let notifTimers=[];
+function notify(title,body){
+  try{ if("Notification" in window && Notification.permission==="granted") new Notification(title,{body,tag:"timecard"}); }catch(e){}
+}
+function scheduleNotifs(){
+  notifTimers.forEach(clearTimeout); notifTimers=[];
+  const st=S.settings; if(!st.remindOn) return;
+  // Fire at the NEXT occurrence of the time — today if it is still ahead,
+  // otherwise tomorrow — then re-arm, so the reminder repeats every day
+  // instead of only on the day the app happened to be open beforehand.
+  const at=(t,fn)=>{
+    const[h,m]=String(t).split(":").map(Number);
+    if(!isFinite(h)||!isFinite(m)) return;
+    const d=new Date(); d.setHours(h,m,0,0);
+    if(d-Date.now()<=1000) d.setDate(d.getDate()+1);
+    notifTimers.push(setTimeout(()=>{ try{fn();}finally{scheduleNotifs();} }, d-Date.now()));
+  };
+  at(st.remindEnd,()=>{ if(S.active){notify("עדיין בעבודה?","השעון רץ כבר "+fmtHM(liveMins())+" שעות");renderBanners();} });
+}
+// Background tabs get their timers throttled or dropped; re-arm whenever the
+// page comes back into view so a missed slot does not disable the reminder.
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden){scheduleNotifs();renderBanners();} });
+
+/* ---------------- geolocation ---------------- */
+function captureGeo(){
+  // in the Android shell the position comes from the same provider the geofence uses
+  if(NATIVE){ toast("מאתר מיקום…"); try{ TC.captureHere(S.settings.geoRadius); }catch(e){ toast("לא הצלחתי לאתר מיקום"); } return; }
+  if(!navigator.geolocation){toast("אין גישה למיקום בדפדפן הזה");return;}
+  toast("מאתר מיקום…");
+  navigator.geolocation.getCurrentPosition(
+    p=>{S.settings.geo={lat:p.coords.latitude,lng:p.coords.longitude};save();
+      let msg="מיקום העבודה נשמר ✓";
+      if(NATIVE){ try{ if(!TC.setHome(p.coords.latitude,p.coords.longitude,S.settings.geoRadius)) msg="נשמר, אבל חסרה הרשאת מיקום"; }catch(e){} }
+      refreshPerms(); renderView(); toast(msg);},
+    err=>{toast(err.code===1?"הגישה למיקום נחסמה — אפשר בהגדרות הדפדפן":"לא הצלחתי לאתר מיקום");},
+    {enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+}
+function checkGeo(){
+  const st=S.settings;
+  if(!st.geoOn||!st.geo||!navigator.geolocation||S.active) return;
+  navigator.geolocation.getCurrentPosition(p=>{
+    const d=haversine(p.coords.latitude,p.coords.longitude,st.geo.lat,st.geo.lng);
+    if(d<=st.geoRadius){
+      const k=key(new Date());
+      if(!entriesOf(k).length){geoMsg="near";renderPunch();}
+    }
+  },()=>{},{timeout:8000,maximumAge:300000});
+}
+function haversine(a1,o1,a2,o2){
+  const R=6371000,t=x=>x*Math.PI/180;
+  const dA=t(a2-a1),dO=t(o2-o1);
+  const x=Math.sin(dA/2)**2+Math.cos(t(a1))*Math.cos(t(a2))*Math.sin(dO/2)**2;
+  return 2*R*Math.asin(Math.sqrt(x));
+}
+
+/* ---------------- export ---------------- */
+let DL=null;
+(async()=>{ try{ DL = window.claude && claude.use ? await claude.use("downloads") : null; }catch(e){ DL=null; } })();
+async function offer(filename,data,mime){
+  // In the installed app there is no browser download and no claude.use: the
+  // shell writes the file to Downloads instead, and answers on __tcSaved.
+  if(NATIVE){
+    try{ TC.saveFile(filename,data,mime||"text/plain"); toast("שומר…"); return; }catch(e){}
+  }
+  if(!DL){ try{ DL = window.claude&&claude.use ? await claude.use("downloads") : null; }catch(e){} }
+  if(!DL){
+    // last resort for a plain browser: a normal link download
+    try{
+      const b=new Blob([data],{type:(mime||"text/plain")+";charset=utf-8"});
+      const u=URL.createObjectURL(b), a=document.createElement("a");
+      a.href=u; a.download=filename; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(u),4000);
+      toast("הקובץ ירד ✓"); return;
+    }catch(e){ toast("שמירת קבצים לא זמינה בתצוגה הזו"); return; }
+  }
+  try{ await DL.save({filename,data}); toast("הקובץ נשמר ✓"); }
+  catch(err){
+    const c=err&&err.code;
+    if(c==="declined") return;
+    toast(c==="too_large"?"הקובץ גדול מדי":"לא הצלחתי לשמור את הקובץ");
+  }
+}
+function monthRows(off){
+  // `off||…` would swallow a deliberate 0 and fall back to calOffset
+  const m=monthCalc(off==null?(S.calOffset||0):off);
+  const rows=[];
+  m.perDay.forEach(d=>{
+    const es=entriesOf(d.k);
+    if(!es.length)return;
+    es.forEach((e,i)=>rows.push([
+      d.k, HE_DAYS[parseKey(d.k).getDay()], e.place,
+      fmtClock(new Date(e.start)), fmtClock(new Date(e.end)), fmtHM(rawMins(e)),
+      i===0?fmtHM(d.brk):"", i===0?fmtHM(d.net):"",
+      i===0&&d.pay!=null?Math.round(d.pay):"" , e.note||""]));
+  });
+  return {m,rows};
+}
+function exportCSV(off){
+  const {m,rows}=monthRows(off);
+  const head=["תאריך","יום","מקום","כניסה","יציאה","ברוטו","הפסקה","נטו ליום","שכר יומי","הערה"];
+  const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+  const nm=(S.settings.ownerName||"").trim();
+  // the employer gets a sheet that says whose hours these are
+  let csv="";
+  if(nm) csv+=[q("עובד"),q(nm)].join(",")+"\r\n";
+  csv+=[q("חודש"),q(HE_MON[m.m]+" "+m.y)].join(",")+"\r\n\r\n";
+  csv+=head.map(q).join(",")+"\r\n";
+  rows.forEach(r=>{csv+=r.map(q).join(",")+"\r\n";});
+  csv+="\r\n"+[q("סה״כ נטו"),q(fmtHM(m.net))].join(",")+"\r\n";
+  csv+=[q("ימי עבודה"),q(m.worked)].join(",")+"\r\n";
+  if(S.settings.otEnabled) csv+=[q("נוספות "+pctOf(S.settings.otMul1)),q(fmtHM(m.t1))].join(",")+"\r\n"+[q("נוספות "+pctOf(S.settings.otMul2)),q(fmtHM(m.t2))].join(",")+"\r\n";
+  if(m.pay!=null) csv+=[q("שכר משוער"),q(Math.round(m.pay))].join(",")+"\r\n";
+  offer("שעות-"+HE_MON[m.m]+"-"+m.y+".csv","﻿"+csv,"text/csv");
+}
+// A month summary short enough to paste into a message to a boss or a colleague.
+// The last line is how the app gets found — it travels with every report sent.
+function shareText(off){
+  const m=monthCalc(off==null?(S.calOffset||0):off);
+  const st=S.settings, ot=m.t1+m.t2;
+  const nm=(st.ownerName||"").trim();
+  let t="סיכום שעות · "+HE_MON[m.m]+" "+m.y+"\n"
+   +(nm?nm+"\n":"")+"\n"
+   +"נטו: "+fmtHM(m.net)+"\n"
+   +"ימי עבודה: "+m.worked+"\n"
+   +"ברוטו: "+fmtHM(m.raw)+"\n";
+  if(m.brk>0) t+="ניכוי הפסקות: "+fmtHM(m.brk)+"\n";
+  if(st.otEnabled&&ot>0) t+="שעות נוספות: "+fmtHM(ot)+"\n";
+  return t+"\nנרשם באפליקציית פאנץ׳";
+}
+async function shareMonth(){
+  const text=shareText();
+  if(NATIVE){ try{ TC.share(text); return; }catch(e){} }
+  if(navigator.share){ try{ await navigator.share({text}); return; }catch(e){ if(e&&e.name==="AbortError") return; } }
+  try{ await navigator.clipboard.writeText(text); toast("הסיכום הועתק — אפשר להדביק בוואטסאפ"); }
+  catch(e){ toast("לא הצלחתי לשתף מהדפדפן הזה"); }
+}
+function exportJSON(){
+  const d=new Date(), p=n=>String(n).padStart(2,"0");
+  offer("גיבוי-פאנץ-"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+".json",
+    JSON.stringify({...S,_exported:d.toISOString()},null,2),"application/json");
+}
+function importJSON(){
+  const inp=el('<input type="file" accept=".json,application/json" hidden>');
+  document.body.appendChild(inp);
+  inp.onchange=()=>{
+    const f=inp.files&&inp.files[0]; if(!f){inp.remove();return;}
+    const r=new FileReader();
+    r.onload=()=>{
+      try{
+        const p=JSON.parse(r.result);
+        if(!p||!Array.isArray(p.entries)) throw 0;
+        const cand=adopt(p);
+        const bad=cand.dropped?" "+plural(cand.dropped,"רישום אחד פגום יידלג","רישומים פגומים יידלגו")+".":"";
+        ask("לשחזר מהגיבוי?",plural(cand.entries.length,"רישום אחד","רישומים")+" מהקובץ יחליפו את מה שיש עכשיו במכשיר."+bad,"שחזר","ביטול").then(v=>{
+          if(!v)return;
+          S=cand; S.demo=false;
+          save();applyTheme();S.tab="home";render();
+          toast(cand.dropped?"שוחזר · "+cand.dropped+" רישומים פגומים דולגו":"שוחזר בהצלחה ✓");
+        });
+      }catch(e){toast("הקובץ לא תקין");}
+      inp.remove();
+    };
+    r.readAsText(f);
+  };
+  inp.click();
+}
+
+/* ---------------- theme ---------------- */
+function applyTheme(){
+  const t=S.settings.theme;
+  if(t==="auto") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme",t);
+}
+/* ---------------- tick ---------------- */
+let lastTickMin=-1;
+function tick(){
+  if(!S.active) return;
+  const c=$("#liveClock"), s=$("#liveSec");
+  if(!c||!s) return;
+  const total=Math.floor((Date.now()-new Date(S.active.start).getTime())/1000);
+  const mins=Math.floor(total/60);
+  c.firstChild.nodeValue=fmtHM(mins);
+  s.textContent=":"+String(total%60).padStart(2,"0");
+  if(mins===lastTickMin) return;          // the rest only changes once a minute
+  lastTickMin=mins;
+  const due=dueToEnd();
+  const orb=$("#orb"); if(orb) orb.classList.toggle("due",due);
+  const lf=$("#orbLeft"); if(lf) lf.textContent=due?"עברה שעת הסיום":"השעון רץ";
+  // the month totals include the running shift, so refresh the view they live in:
+  // once a minute, and never while a dialog is open on top of it
+  if((S.tab==="home"||S.tab==="cal")&&!$("#sheetHost").firstChild) renderView();
+}
+
+/* ---------------- the Android shell, when there is one ---------------- */
+// In the browser this whole section stays dormant and nothing changes.
+const NATIVE = !!(window.TC && window.TC.isNative && (function(){try{return TC.isNative();}catch(e){return false;}})());
+let NPERM = {};
+let LOCK = {};
+function refreshPerms(){ if(!NATIVE) return;
+  try{ NPERM=JSON.parse(TC.perms()||"{}"); }catch(e){ NPERM={}; }
+  try{ LOCK=JSON.parse(TC.lockInfo()||"{}"); }catch(e){ LOCK={}; } }
+// answer from the lock toggle: false means the phone refused or the user backed out
+window.__tcLock=function(ok){
+  refreshPerms();
+  if(S.tab==="set") renderView();
+  if(!ok) toast(LOCK.can?"האימות בוטל — הנעילה לא הופעלה":(LOCK.why||"נעילה לא זמינה במכשיר הזה"));
+  else toast(LOCK.on?"נעילה פעילה ✓":"הנעילה כובתה");
+};
+window.__tcPerms=function(){ refreshPerms(); if(S.tab==="set") renderView(); };
+// answer from the native location lookup
+// the "finished earlier" button on the ongoing notification
+window.__tcEarly=function(){
+  if(!S.active){ toast("השעון כבר לא רץ"); return; }
+  if($("#sheetHost").firstChild) closeSheet();
+  if(S.tab!=="home"){ goTab("home"); }
+  setTimeout(openEarlyStop,120);
+};
+// answer from the native file writer
+window.__tcSaved=function(where){
+  if(!where){ toast("לא הצלחתי לשמור את הקובץ"); return; }
+  toast(where==="Download"?"נשמר בהורדות ✓ — ובחר לאן לשלוח":"הקובץ מוכן — בחר לאן לשלוח");
+};
+window.__tcHome=function(pos){
+  if(!pos){ toast("לא הצלחתי לאתר מיקום — נסה בחוץ או ליד חלון"); return; }
+  S.settings.geo={lat:pos.lat,lng:pos.lng}; save(); refreshPerms(); renderView();
+  toast(pos.ok?"מיקום העבודה נשמר ✓":"נשמר, אבל צריך הרשאת מיקום ברקע");
+};
+
+// Tells the shell what the clock is doing, so the notification in the shade and
+// the geofence answers stay in step with the card.
+function syncNative(){
+  if(!NATIVE) return;
+  try{
+    if(S.active) TC.setRunning(true, S.active.place, new Date(S.active.start).getTime());
+    else TC.setRunning(false, "", 0);
+  }catch(e){}
+}
+
+// Start and stop taps the user made on notifications while the app was closed.
+// Each carries the moment it was tapped, so the hours are right even now.
+window.__tcSync=function(){
+  if(!NATIVE) return;
+  let evs=[];
+  try{ evs=JSON.parse(TC.pending()||"[]"); }catch(e){ evs=[]; }
+  let changed=false;
+  evs.forEach(ev=>{
+    const at=new Date(ev.at);
+    if(!isFinite(at.getTime())) return;
+    if(ev.t==="start"){
+      if(!S.active){
+        const n=nextPlaceName();
+        S.active={id:uid(),start:at.toISOString(),place:n,kind:isMainPlace(n)?"main":"adhoc"};
+        changed=true;
+      }
+    }else if(ev.t==="stop"){
+      if(S.active){
+        if(at-new Date(S.active.start)>=60000) finishOut(S.active,at,true);
+        else S.active=null;
+        changed=true;
+      }
+    }
+  });
+  refreshPerms();
+  if(changed){ save(); render(); toast("עודכן מההתראות"); }
+  // coming back from the system permission screen changes what perms() reports,
+  // so the settings tab is redrawn even when no notification tap arrived
+  else if(S.tab==="set"&&!$("#sheetHost").firstChild) renderView();
+  syncNative();
+};
+
+/* ---------------- boot ---------------- */
+document.documentElement.setAttribute("dir","rtl");
+document.documentElement.setAttribute("lang","he");
+applyTheme();
+// must precede the first render: the settings screen prints the permission
+// marks, and reading them afterwards left it showing ✗ for granted permissions
+refreshPerms();
+render();
+if(S.onboard) setTimeout(openOnboarding,350);
+setInterval(tick,1000);
+// idle states ("forgot to start?") depend on the clock, so re-check them each minute
+setInterval(()=>{renderBanners(); if(!S.active&&!$("#sheetHost").firstChild) renderPunch();},60000);
+// inside the Android shell the reminders are the system's job, not a page timer
+if(!NATIVE){ scheduleNotifs(); setTimeout(checkGeo,1500); }
+else { refreshPerms(); window.__tcSync(); }
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){renderBanners();if(NATIVE)window.__tcSync();else scheduleNotifs();}});
+})();
+</script>
+</body></html>

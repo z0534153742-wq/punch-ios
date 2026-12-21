@@ -1,0 +1,5 @@
+build/
+Payload/
+*.ipa
+Punch.xcodeproj/
+Punch/Info.plist

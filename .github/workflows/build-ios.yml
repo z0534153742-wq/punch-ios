@@ -1,0 +1,38 @@
+name: Build iOS (unsigned IPA)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build (no signing — Sideloadly signs it with your Apple ID)
+        run: |
+          set -o pipefail
+          xcodebuild -project Punch.xcodeproj -scheme Punch -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build | tail -n 60
+
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/Punch.app Payload/
+          zip -qry Punch.ipa Payload
+          ls -lh Punch.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Punch-ipa
+          path: Punch.ipa
+          retention-days: 30

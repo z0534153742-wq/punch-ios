@@ -1,0 +1,45 @@
+name: Punch
+options:
+  bundleIdPrefix: com.timecard
+  deploymentTarget:
+    iOS: "15.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Punch:
+    type: application
+    platform: iOS
+    sources:
+      - path: Punch
+        excludes:
+          - "www/**"
+      - path: Punch/www
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.timecard.punch
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: Punch/Info.plist
+        CODE_SIGNING_ALLOWED: NO
+    info:
+      path: Punch/Info.plist
+      properties:
+        CFBundleDisplayName: "פאנץ׳"
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        CFBundleDevelopmentRegion: he
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UIRequiredDeviceCapabilities: [arm64]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIStatusBarStyle: UIStatusBarStyleDefault
+        UIBackgroundModes: [location]
+        NSLocationWhenInUseUsageDescription: "כדי לשמור את מיקום העבודה ולשאול אם להפעיל את השעון כשמגיעים."
+        NSLocationAlwaysAndWhenInUseUsageDescription: "כדי לשאול אם להפעיל את השעון כשמגיעים לעבודה, ואם לכבות ביציאה — גם כשהאפליקציה סגורה."
+        NSFaceIDUsageDescription: "כדי לנעול את האפליקציה ב-Face ID."
