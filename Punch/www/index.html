@@ -414,7 +414,7 @@ const DEF={
     // user sends out, so a timesheet arrives with a name on it.
     ownerName:"",
     breakHours:1, breakMinHours:6,
-    rate:null, otEnabled:true, otBase:8, otTier2:10,
+    rate:25, otEnabled:true, otBase:8, otTier2:10,
     remindOn:true, remindEnd:"17:15",
     theme:"dark", geoOn:false, geo:null, geoRadius:250,
     nightShiftTo:"start", otMul1:1.25, otMul2:1.5
@@ -1310,6 +1310,13 @@ async function offer(filename,data,mime){
   }
   if(!DL){ try{ DL = window.claude&&claude.use ? await claude.use("downloads") : null; }catch(e){} }
   if(!DL){
+    // a home-screen app on iPhone cannot download a link, so offer the share sheet first
+    try{
+      const f=new File([data],filename,{type:mime||"text/plain"});
+      if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){
+        await navigator.share({files:[f]}); return;
+      }
+    }catch(e){ if(e&&e.name==="AbortError") return; }
     // last resort for a plain browser: a normal link download
     try{
       const b=new Blob([data],{type:(mime||"text/plain")+";charset=utf-8"});
