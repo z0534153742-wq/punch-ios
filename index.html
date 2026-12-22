@@ -1212,7 +1212,7 @@ function sheet(o){
     +'<div class="sheet-actions">'
       +(o.cancel===null?'':'<button class="b-ghost" data-a="c">'+esc(o.cancel||"ביטול")+'</button>')
       +(o.extra?'<button class="'+o.extra.cls+'" data-a="x">'+esc(o.extra.label)+'</button>':'')
-      +'<button class="b-prim" data-a="o">'+esc(o.ok||"אישור")+'</button>'
+      +(o.ok===null?'':'<button class="b-prim" data-a="o">'+esc(o.ok||"אישור")+'</button>')
     +'</div></div></div>');
   scrim.querySelector("#sheetBody").innerHTML=o.body||"";
   host.appendChild(scrim);
@@ -1317,6 +1317,7 @@ async function offer(filename,data,mime){
         await navigator.share({files:[f]}); return;
       }
     }catch(e){ if(e&&e.name==="AbortError") return; }
+    if(window.self!==window.top){ toast("אי אפשר לשמור קבצים מכאן. פתח את פאנץ׳ מהאייקון או בדפדפן"); return; }
     // last resort for a plain browser: a normal link download
     try{
       const b=new Blob([data],{type:(mime||"text/plain")+";charset=utf-8"});
@@ -1546,22 +1547,38 @@ async function shareCard(kind,ref,lang){
     }
   }
   const blob=await canvasBlob(cv);
-  if(blob && navigator.canShare){
-    const f=new File([blob],file,{type:"image/png"});
-    if(navigator.canShare({files:[f]})){
-      try{ await navigator.share({files:[f],text}); return; }
-      catch(e){ if(e&&e.name==="AbortError") return; }
-    }
+  if(!blob){ toast("לא הצלחתי להכין את התמונה"); return; }
+  showCard(blob,cv.toDataURL("image/png"),file,text);
+}
+// On the web the card is shown first and sent from a button on it. That gives the
+// share sheet a fresh tap, which iPhone insists on, and leaves the picture on
+// screen to press and hold wherever sending is blocked.
+async function showCard(blob,src,file,text){
+  const f=new File([blob],file,{type:"image/png"});
+  let can=false; try{ can=!!(navigator.canShare&&navigator.canShare({files:[f]})); }catch(e){}
+  if(!can&&!DL){ try{ DL=window.claude&&claude.use?await claude.use("downloads"):null; }catch(e){} }
+  // inside someone else's frame a link download is silently dropped, so never offer it
+  const framed=window.self!==window.top, link=!can&&!DL&&!framed;
+  sheet({
+    title:"התמונה מוכנה",
+    sub:can?"לחץ על שלח ובחר וואטסאפ.":(DL||link)?"שמור את התמונה, ואז צרף אותה בוואטסאפ.":"לחץ לחיצה ארוכה על התמונה כדי לשמור או לשתף אותה.",
+    body:'<img id="cardImg" alt="'+esc(text)+'" style="display:block;width:100%;max-height:52vh;object-fit:contain;border-radius:14px">',
+    ok:can?"שלח":(DL||link)?"שמור תמונה":null, cancel:"סגור",
+    onMount:(root)=>{ root.querySelector("#cardImg").src=src; },
+    onOk:()=>{ sendCard(can?"share":DL?"claude":"link",f,blob,file,text); return false; }
+  });
+}
+async function sendCard(how,f,blob,file,text){
+  try{
+    if(how==="share"){ await navigator.share({files:[f],text}); closeSheet(); return; }
+    if(how==="claude"){ await DL.save({filename:file,data:blob}); closeSheet(); toast("התמונה נשמרה ✓"); return; }
+    const u=URL.createObjectURL(blob), a=document.createElement("a");
+    a.href=u; a.download=file; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),30000);
+  }catch(e){
+    if(e&&(e.name==="AbortError"||e.code==="declined")) return;
+    toast("לא הצליח. לחץ לחיצה ארוכה על התמונה ובחר שמירה או שיתוף");
   }
-  if(blob){            // no share sheet here: hand over the file itself
-    try{
-      const u=URL.createObjectURL(blob), a=document.createElement("a");
-      a.href=u; a.download=file; document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(()=>URL.revokeObjectURL(u),4000);
-      toast("התמונה ירדה — אפשר לצרף לוואטסאפ"); return;
-    }catch(e){}
-  }
-  toast("לא הצלחתי לשתף מהדפדפן הזה");
 }
 function enShareText(m){
   const st=S.settings, ot=m.t1+m.t2, nm=(st.ownerName||"").trim();
@@ -1582,7 +1599,7 @@ function pickLang(kind,ref){
     body:'<div class="plist">'
       +'<button class="pick" data-l="he"><span>🇮🇱</span><span>עברית</span></button>'
       +'<button class="pick" data-l="en"><span>🇬🇧</span><span>English</span></button></div>',
-    cancel:"ביטול",
+    ok:null, cancel:"ביטול",
     onMount:(root)=>{
       root.querySelectorAll(".pick").forEach(b=>b.onclick=()=>{
         const l=b.dataset.l; closeSheet(); setTimeout(()=>shareCard(kind,ref,l),80);
