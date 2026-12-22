@@ -142,6 +142,10 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
             saveFile(name: (m["n"] as? String) ?? "punch.txt", content: (m["c"] as? String) ?? "")
         case "share":
             present(activity([(m["t"] as? String) ?? ""]), animated: true)
+        case "shareImage":
+            shareImage(base64: (m["b"] as? String) ?? "",
+                       name: (m["n"] as? String) ?? "punch.png",
+                       text: (m["t"] as? String) ?? "")
         case "setLock":
             setLock((m["on"] as? Bool) ?? false)
         case "openSettings":
@@ -159,6 +163,25 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
         a.popoverPresentationController?.sourceView = view
         a.popoverPresentationController?.sourceRect = CGRect(x: view.bounds.midX, y: view.bounds.maxY - 80, width: 1, height: 1)
         return a
+    }
+
+    /// Shares the card the page drew: a real PNG file plus a text caption, so
+    /// WhatsApp shows the picture and the words travel with it.
+    private func shareImage(base64: String, name: String, text: String) {
+        guard let data = Data(base64Encoded: base64) else {
+            refresh(then: "__tcShared", arg: "false"); return
+        }
+        let safe = name.replacingOccurrences(of: "/", with: "-")
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(safe)
+        do {
+            try data.write(to: url, options: .atomic)
+            var items: [Any] = [url]
+            if !text.isEmpty { items.append(text) }
+            present(activity(items), animated: true)
+            refresh(then: "__tcShared", arg: "true")
+        } catch {
+            refresh(then: "__tcShared", arg: "false")
+        }
     }
 
     /// Writes the export to a file and opens the share sheet, which includes
@@ -295,6 +318,7 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
             askPerms: function(){ post('askPerms'); },
             saveFile: function(n,c,m){ post('saveFile',{n:String(n), c:String(c), m:String(m||"")}); },
             share: function(t){ post('share',{t:String(t)}); },
+            shareImage: function(b,n,t){ post('shareImage',{b:String(b), n:String(n), t:String(t||"")}); },
             setLock: function(on){ post('setLock',{on:!!on}); },
             openSecuritySettings: function(){ post('openSettings'); },
             openSettings: function(){ post('openSettings'); },

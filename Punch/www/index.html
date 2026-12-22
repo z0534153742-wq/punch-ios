@@ -1095,10 +1095,15 @@ function openDay(k){
     title:fmtDayLabel(k),
     sub:es.length?('נטו '+fmtHM(c.net)+' · ברוטו '+fmtHM(c.raw)+(c.brk?' · פחות הפסקה '+fmtHM(c.brk):'')):'אין רישומים ביום הזה.',
     body:(list?'<div style="margin-bottom:4px">'+list+'</div>'
-       :'<div class="empty" style="padding:6px 4px 10px;text-align:start">אפשר להוסיף שעות ליום הזה ידנית.</div>'),
+       :'<div class="empty" style="padding:6px 4px 10px;text-align:start">אפשר להוסיף שעות ליום הזה ידנית.</div>')
+       +(es.length?'<button class="share-btn" id="shareDay" style="margin-top:10px">'
+         +'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M12 4L8 8M12 4l4 4M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg>'
+         +'שתף את היום הזה</button>':''),
     ok:"הוסף רישום ידני", cancel:"סגור",
     onMount:(root)=>{
       root.querySelectorAll(".row[data-e]").forEach(b=>b.onclick=()=>{closeSheet();setTimeout(()=>editEntry(b.dataset.e),60);});
+      const sd=root.querySelector("#shareDay");
+      if(sd) sd.onclick=()=>{ closeSheet(); setTimeout(()=>pickLang("day",k),80); };
     },
     onOk:()=>{closeSheet();setTimeout(()=>editEntry(null,k),60);return false;}
   });
@@ -1362,13 +1367,217 @@ function shareText(off){
   if(st.otEnabled&&ot>0) t+="שעות נוספות: "+fmtHM(ot)+"\n";
   return t+"\nנרשם באפליקציית פאנץ׳";
 }
-async function shareMonth(){
-  const text=shareText();
-  if(NATIVE){ try{ TC.share(text); return; }catch(e){} }
-  if(navigator.share){ try{ await navigator.share({text}); return; }catch(e){ if(e&&e.name==="AbortError") return; } }
-  try{ await navigator.clipboard.writeText(text); toast("הסיכום הועתק — אפשר להדביק בוואטסאפ"); }
-  catch(e){ toast("לא הצלחתי לשתף מהדפדפן הזה"); }
+/* ---------------- the shareable card ----------------
+   Drawn on a canvas rather than built from DOM, so the picture that reaches
+   WhatsApp is identical on every phone and does not depend on the fonts or the
+   theme of whoever renders it. Always dark: it reads on any chat background. */
+const CARD_W=1080, CARD_H=1350;
+const CK={bg:"#0B1110",panel:"#101C1A",edge:"#1C2E2B",ink:"#FFFFFF",dim:"#8CA6A1",
+          teal:"#3FB3AC",tealDim:"#2A8C86",amber:"#E5943A",glow:"rgba(63,179,172,.38)"};
+
+function roundRect(c,x,y,w,h,r){
+  c.beginPath();
+  c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r);
+  c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath();
 }
+function cardMark(c,cx,cy,s){
+  // the app's own mark, drawn rather than loaded so nothing is fetched
+  c.save(); c.translate(cx,cy);
+  c.fillStyle="#0E6E6A"; roundRect(c,-s/2,-s/2,s,s,s*0.24); c.fill();
+  c.lineWidth=s*0.075; c.lineCap="round";
+  c.strokeStyle="rgba(234,238,236,.3)";
+  c.beginPath(); c.arc(0,0,s*0.30,0,Math.PI*2); c.stroke();
+  c.strokeStyle=CK.amber;
+  c.beginPath(); c.arc(0,0,s*0.30,-Math.PI/2,-Math.PI/2+Math.PI*2*0.62); c.stroke();
+  c.fillStyle="#EAEEEC"; c.beginPath(); c.arc(0,0,s*0.072,0,Math.PI*2); c.fill();
+  c.restore();
+}
+function cardPill(c,cx,y,text,font,fg,bg,padX,h){
+  c.font=font; const w=c.measureText(text).width+padX*2;
+  c.fillStyle=bg; roundRect(c,cx-w/2,y,w,h,h/2); c.fill();
+  c.fillStyle=fg; c.textAlign="center"; c.textBaseline="middle";
+  c.fillText(text,cx,y+h/2+1);
+  return w;
+}
+const EN_DAYS=["SUNDAY","MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY"];
+const EN_MON=["January","February","March","April","May","June",
+              "July","August","September","October","November","December"];
+const CARD_T={
+  he:{report:"דוח שעות עבודה", in:"כניסה", out:"יציאה", gross:"ברוטו", breaks:"ניכוי הפסקות",
+      totalDay:"סך שעות העבודה", totalMonth:"סך שעות נטו", foot:"נרשם באפליקציית פאנץ׳",
+      lessBreak:(v)=>"פחות הפסקה "+v, avg:(v)=>"ממוצע "+v+" ליום עבודה",
+      days:(n)=>plural(n,"יום עבודה אחד","ימי עבודה"),
+      dayTitle:(d)=>HE_DAYS[d.getDay()]+", "+d.getDate()+" ב"+HE_MON[d.getMonth()],
+      daySub:(d)=>d.getDate()+"."+(d.getMonth()+1)+"."+d.getFullYear(),
+      monTitle:(m)=>"סיכום "+HE_MON[m.m]+" "+m.y},
+  en:{report:"WORK HOURS REPORT", in:"CLOCK-IN", out:"CLOCK-OUT", gross:"GROSS", breaks:"BREAKS",
+      totalDay:"TOTAL WORK HOURS", totalMonth:"TOTAL NET HOURS", foot:"Tracked with Punch",
+      lessBreak:(v)=>"less "+v+" break", avg:(v)=>"average "+v+" per work day",
+      days:(n)=>n===1?"1 work day":n+" work days",
+      dayTitle:(d)=>EN_DAYS[d.getDay()]+" — "+EN_MON[d.getMonth()].toUpperCase()+" "+d.getDate()+", "+d.getFullYear(),
+      daySub:(d)=>EN_MON[d.getMonth()]+" "+d.getDate()+", "+d.getFullYear(),
+      monTitle:(m)=>EN_MON[m.m].toUpperCase()+" "+m.y}
+};
+/** kind "day": one date with in/out. kind "month": the month's totals.
+ *  lang "he" or "en" — an employer abroad cannot read the Hebrew one. */
+function buildCard(kind,ref,lang){
+  const cv=document.createElement("canvas");
+  cv.width=CARD_W; cv.height=CARD_H;
+  const c=cv.getContext("2d");
+  const F=(w,s)=>w+" "+s+'px "Heebo",system-ui,Arial,sans-serif';
+  const cx=CARD_W/2;
+
+  const g=c.createLinearGradient(0,0,0,CARD_H);
+  g.addColorStop(0,"#0C1513"); g.addColorStop(1,CK.bg);
+  c.fillStyle=g; c.fillRect(0,0,CARD_W,CARD_H);
+
+  cardMark(c,cx,180,118);
+
+  const L=CARD_T[lang==="en"?"en":"he"], rtl=(L!==CARD_T.en);
+  const nm=(S.settings.ownerName||"").trim();
+  cardPill(c,cx,268,nm||L.report,F("800",30),CK.teal,"rgba(63,179,172,.13)",34,64);
+
+  let title,sub,badge,rows,bigLabel,bigVal,bigSub;
+
+  if(kind==="day"){
+    const k=ref, d=parseKey(k), cc=dayCalc(k), es=entriesOf(k);
+    title=L.dayTitle(d); sub=L.daySub(d);
+    badge=es.length?es[0].place:"";
+    const first=es[0], last=es[es.length-1];
+    rows=first?[[L.in,fmtClock(new Date(first.start)),CK.teal],
+                [L.out,fmtClock(new Date(last.end)),CK.amber]]:null;
+    bigLabel=L.totalDay; bigVal=fmtHM(cc.net);
+    bigSub=first?fmtClock(new Date(first.start))+" – "+fmtClock(new Date(last.end))
+                 +(cc.brk>0?"   ·   "+L.lessBreak(fmtHM(cc.brk)):""):"";
+  }else{
+    const m=ref;
+    title=L.monTitle(m); sub=L.days(m.worked);
+    badge=m.pay!=null?money(m.pay):"";
+    rows=[[L.gross,fmtHM(m.raw),CK.teal],[L.breaks,fmtHM(m.brk),CK.amber]];
+    bigLabel=L.totalMonth; bigVal=fmtHM(m.net);
+    bigSub=m.worked?L.avg(fmtHM(m.net/m.worked)):"";
+  }
+
+  c.textAlign="center"; c.textBaseline="alphabetic"; c.direction=rtl?"rtl":"ltr";
+  // the title can outgrow the card in English, so it shrinks to fit
+  let tf=62; c.font=F("800",tf);
+  while(c.measureText(title).width>CARD_W-140 && tf>34){ tf-=2; c.font=F("800",tf); }
+  c.fillStyle=CK.ink; c.fillText(title,cx,400);
+  c.fillStyle=CK.dim; c.font=F("500",34); c.fillText(sub,cx,452);
+  if(badge) cardPill(c,cx,492,badge,F("700",30),CK.dim,"rgba(255,255,255,.055)",30,60);
+
+  // the panel
+  const px=86, py=600, pw=CARD_W-px*2, ph=600;
+  c.fillStyle=CK.panel; roundRect(c,px,py,pw,ph,40); c.fill();
+  c.strokeStyle=CK.edge; c.lineWidth=2; roundRect(c,px,py,pw,ph,40); c.stroke();
+
+  if(rows){
+    const half=pw/2;
+    rows.forEach((r,i)=>{
+      // the first column leads: on the right in Hebrew, on the left in English
+      const colX = px + ((i===0)===rtl ? pw-half/2 : half/2);
+      c.textAlign="center";
+      c.fillStyle=r[2]; c.font=F("800",32); c.fillText(r[0],colX,py+86);
+      c.fillStyle=CK.ink; c.font=F("800",92); c.fillText(r[1],colX,py+186);
+    });
+    c.strokeStyle=CK.edge; c.lineWidth=2;
+    c.beginPath(); c.moveTo(cx,py+52); c.lineTo(cx,py+206); c.stroke();
+    c.beginPath(); c.moveTo(px+48,py+250); c.lineTo(px+pw-48,py+250); c.stroke();
+  }
+
+  // the number the whole card exists for
+  const bx=px+40, by=py+286, bw=pw-80, bh=292;
+  c.save();
+  c.shadowColor=CK.glow; c.shadowBlur=52;
+  c.fillStyle="rgba(63,179,172,.09)"; roundRect(c,bx,by,bw,bh,32); c.fill();
+  c.restore();
+  c.strokeStyle=CK.teal; c.lineWidth=3; roundRect(c,bx,by,bw,bh,32); c.stroke();
+
+  c.textAlign="center";
+  c.fillStyle=CK.teal; c.font=F("800",32); c.fillText(bigLabel,cx,by+68);
+  c.fillStyle=CK.ink; c.font=F("800",128); c.fillText(bigVal,cx,by+190);
+  if(bigSub){ c.fillStyle=CK.dim; c.font=F("500",28); c.fillText(bigSub,cx,by+250); }
+
+  c.fillStyle="rgba(140,166,161,.65)"; c.font=F("500",26);
+  c.fillText(L.foot,cx,CARD_H-66);
+  return cv;
+}
+
+function canvasBlob(cv){
+  return new Promise(res=>{ try{ cv.toBlob(res,"image/png"); }catch(e){ res(null); } });
+}
+/** kind "day" → ref is a date key; kind "month" → ref is a month offset. */
+async function shareCard(kind,ref,lang){
+  const en=(lang==="en");
+  let cv,text,file;
+  try{
+    if(kind==="day"){
+      cv=buildCard("day",ref,lang);
+      const d=parseKey(ref), cc=dayCalc(ref), L=CARD_T[en?"en":"he"];
+      text=L.dayTitle(d)+" · "+fmtHM(cc.net)+(en?" hours":" שעות");
+      file="punch-"+ref+".png";
+    }else{
+      const off=(ref==null?(S.calOffset||0):ref), m=monthCalc(off);
+      cv=buildCard("month",m,lang);
+      text=en?enShareText(m):shareText(off);
+      file="punch-"+(en?EN_MON[m.m]:HE_MON[m.m])+"-"+m.y+".png";
+    }
+  }catch(e){ toast("לא הצלחתי להכין את התמונה"); return; }
+
+  if(NATIVE){
+    try{
+      TC.shareImage(cv.toDataURL("image/png").split(",")[1], file, text);
+      return;
+    }catch(e){ /* an older shell without shareImage: fall back to text */
+      try{ TC.share(text); return; }catch(e2){}
+    }
+  }
+  const blob=await canvasBlob(cv);
+  if(blob && navigator.canShare){
+    const f=new File([blob],file,{type:"image/png"});
+    if(navigator.canShare({files:[f]})){
+      try{ await navigator.share({files:[f],text}); return; }
+      catch(e){ if(e&&e.name==="AbortError") return; }
+    }
+  }
+  if(blob){            // no share sheet here: hand over the file itself
+    try{
+      const u=URL.createObjectURL(blob), a=document.createElement("a");
+      a.href=u; a.download=file; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(u),4000);
+      toast("התמונה ירדה — אפשר לצרף לוואטסאפ"); return;
+    }catch(e){}
+  }
+  toast("לא הצלחתי לשתף מהדפדפן הזה");
+}
+function enShareText(m){
+  const st=S.settings, ot=m.t1+m.t2, nm=(st.ownerName||"").trim();
+  let t="Work hours · "+EN_MON[m.m]+" "+m.y+"\n"+(nm?nm+"\n":"")+"\n"
+   +"Net: "+fmtHM(m.net)+"\n"
+   +"Work days: "+m.worked+"\n"
+   +"Gross: "+fmtHM(m.raw)+"\n";
+  if(m.brk>0) t+="Breaks deducted: "+fmtHM(m.brk)+"\n";
+  if(st.otEnabled&&ot>0) t+="Overtime: "+fmtHM(ot)+"\n";
+  return t+"\nTracked with Punch";
+}
+// Two taps instead of one, because the language is never the same twice: the
+// employer here reads one, the family back home reads the other.
+function pickLang(kind,ref){
+  sheet({
+    title:"באיזו שפה לשתף?",
+    sub:"נוצרת תמונה מוכנה לוואטסאפ.",
+    body:'<div class="plist">'
+      +'<button class="pick" data-l="he"><span>🇮🇱</span><span>עברית</span></button>'
+      +'<button class="pick" data-l="en"><span>🇬🇧</span><span>English</span></button></div>',
+    cancel:"ביטול",
+    onMount:(root)=>{
+      root.querySelectorAll(".pick").forEach(b=>b.onclick=()=>{
+        const l=b.dataset.l; closeSheet(); setTimeout(()=>shareCard(kind,ref,l),80);
+      });
+    }
+  });
+}
+function shareMonth(){ pickLang("month",S.calOffset||0); }
 function exportJSON(){
   const d=new Date(), p=n=>String(n).padStart(2,"0");
   offer("גיבוי-פאנץ-"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+".json",
